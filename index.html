@@ -6,9 +6,14 @@
 
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 
-<meta name="theme-color" content="#09090d"><meta name="description" content="RWIN Endurance Racing Team — międzynarodowy zespół simracingowy i kalendarz Le Mans Ultimate.">
+<meta name="theme-color" content="#09090d"><meta name="description" content="RWIN Racing (RWIN Endurance Racing Team) — międzynarodowy zespół simracingowy z Polski. Wyścigi długodystansowe w Le Mans Ultimate: Special Events, Weekly Races, championshipy i treningi.">
+<meta name="robots" content="index, follow"><link rel="canonical" href="https://rwinracing.pl/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="RWIN Racing"><meta property="og:url" content="https://rwinracing.pl/">
+<meta property="og:title" content="RWIN Racing — zespół simracingowy | Le Mans Ultimate"><meta property="og:description" content="RWIN Racing (RWIN Endurance Racing Team) — międzynarodowy zespół simracingowy z Polski. Wyścigi długodystansowe w Le Mans Ultimate: Special Events, Weekly Races, championshipy i treningi."><meta property="og:locale" content="pl_PL">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="RWIN Racing — zespół simracingowy | Le Mans Ultimate"><meta name="twitter:description" content="RWIN Racing (RWIN Endurance Racing Team) — międzynarodowy zespół simracingowy z Polski. Wyścigi długodystansowe w Le Mans Ultimate: Special Events, Weekly Races, championshipy i treningi.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsTeam", "name": "RWIN Racing", "alternateName": ["RWIN Endurance Racing Team", "RWIN", "RWIN Racing Team"], "url": "https://rwinracing.pl/", "sport": "Sim racing", "description": "RWIN Racing (RWIN Endurance Racing Team) — międzynarodowy zespół simracingowy z Polski. Wyścigi długodystansowe w Le Mans Ultimate: Special Events, Weekly Races, championshipy i treningi.", "foundingDate": "2026", "foundingLocation": {"@type": "Place", "name": "Polska"}, "sameAs": ["https://www.youtube.com/@RWINRACING", "https://www.tiktok.com/@rwinracingteam", "https://discord.com/invite/M3RVHEVMDc"]}</script>
 
-<title>RWIN Endurance Racing Team</title>
+<title>RWIN Racing — zespół simracingowy | Le Mans Ultimate</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -305,7 +310,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);border-bottom:
 
 <div id="account"><button class="login" id="login"><svg aria-hidden="true"><use href="#discord"/></svg><span></span></button><div id="accountPanel" hidden><strong id="accountName"></strong><button id="guideOpen" type="button"></button><button id="logout" type="button"></button></div></div><button id="hamb" aria-controls="nav" aria-expanded="false">☰</button></div></header>
 
-<section id="verification" class="wrap panel" aria-live="polite" hidden></section><p class="wrap note" id="feedNotice" role="status" hidden></p><main id="main" class="wrap" tabindex="-1"></main><footer><div class="wrap foot"><a class="identity" href="#home"><svg aria-hidden="true"><use href="#rwin-mark"/></svg>RWIN RACING</a><div class="socials">
+<section id="verification" class="wrap panel" aria-live="polite" hidden></section><p class="wrap note" id="feedNotice" role="status" hidden></p><main id="main" class="wrap" tabindex="-1"><section class="mast"><div><div class="kicker">Le Mans Ultimate</div><h1><em>RWIN</em> Racing</h1></div><div><p>RWIN Racing (RWIN Endurance Racing Team) to międzynarodowy zespół simracingowy założony w Polsce. Razem ścigamy się w wyścigach długodystansowych w Le Mans Ultimate.</p></div></section></main><footer><div class="wrap foot"><a class="identity" href="#home"><svg aria-hidden="true"><use href="#rwin-mark"/></svg>RWIN RACING</a><div class="socials">
 
 <a href="https://www.youtube.com/@RWINRACING"><svg class="icon" aria-hidden="true"><use href="#youtube"/></svg>YouTube</a>
 
@@ -874,7 +879,7 @@ function render(){
 
  const p=page(),names=navLabels();document.documentElement.lang=lang;
 
- document.title=names[p]+' | RWIN Endurance Racing Team';
+ document.title=p==='home'?t('RWIN Racing — zespół simracingowy | Le Mans Ultimate','RWIN Racing — sim racing team | Le Mans Ultimate'):names[p]+' | RWIN Racing';
 
  $('#skip').textContent=t('Przejdź do treści','Skip to content');
 
