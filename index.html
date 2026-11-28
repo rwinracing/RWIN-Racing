@@ -197,7 +197,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);border-bottom:
 #guide .close{position:absolute;right:16px;top:16px;z-index:3;width:40px;height:40px;float:none;padding:0;background:#120d16cc;border-color:#ffffff30;color:#fff}
 .gd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);min-height:min(720px,88dvh)}
 .gd-main{display:flex;flex-direction:column;padding:clamp(22px,3.6vw,46px)}
-.gd-sectors{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:28px}
+.gd-sectors{display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:5px;margin-bottom:28px}
 .gd-sector{display:grid;gap:7px;padding:0;text-align:left;font:700 10px/1 var(--font-ui);letter-spacing:.16em;color:var(--dimmed)}
 .gd-sector i{display:block;height:7px;background:var(--line-soft);transform:skewX(-24deg);transition:background .3s,box-shadow .3s}
 .gd-sector.done{color:var(--purple)}.gd-sector.done i{background:var(--purple)}.gd-sector.cur{color:var(--white)}.gd-sector.cur i{background:var(--white);box-shadow:0 0 14px #ffffff55}
@@ -241,6 +241,40 @@ footer{background:var(--surface);border-top:1px solid var(--line);border-bottom:
 .day.past .num{color:var(--dimmed)}.day button.past{background:#ffffff0a;color:var(--dimmed)}
 .racecard.past{border-left-color:#4a4350;opacity:.8}.racecard.past .date,.racecard.past .tag{color:var(--dimmed)}
 @media(max-width:620px){.day button.past{border-left-color:var(--dimmed)}.day button.past:after{background:var(--dimmed)}.class-tile{font-size:20px;min-height:56px}}
+#guide .btn{text-decoration:none}#guide .btn.outline{color:var(--white)}#guide .btn:not(.outline){color:var(--background)}#guide .ib-copy{color:#141018}
+.gd-poster{position:sticky;top:0;align-self:start;height:calc(94dvh - 6px);max-height:100%}
+@media(max-width:780px){.gd-poster{position:relative;height:auto}}
+#guideOpen{width:100%;text-align:start;min-height:44px;padding:8px 10px;border-top:1px solid var(--line);font-size:14px}#guideOpen:hover{background:var(--surface-hover)}
+.gd-ic{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--purple-dark);border-radius:6px;background:linear-gradient(145deg,#c980d82e,#c980d80d);color:var(--purple)}
+.gd-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gd-ic.sm{width:36px;height:36px}.gd-ic.sm svg{width:18px;height:18px}.gd-ic.xs{width:22px;height:22px;border:0;background:none}.gd-ic.xs svg{width:16px;height:16px}
+.gd-branches{position:relative;display:grid;gap:12px;padding-left:26px}
+.gd-branches:before{content:"";position:absolute;left:6px;top:22px;bottom:22px;width:2px;background:linear-gradient(var(--purple),var(--purple-dark))}
+.gd-branch{position:relative;display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+.gd-branch:before{content:"";position:absolute;left:-20px;top:35px;width:20px;height:2px;background:var(--purple)}
+.gd-branch:after{content:"";position:absolute;left:-24px;top:31px;width:10px;height:10px;border-radius:50%;background:var(--background);border:2px solid var(--purple)}
+.gd-branch b{display:block;font:italic 800 22px/1.1 var(--font-display);text-transform:uppercase}.gd-branch p{margin:4px 0 0;font-size:14px;color:#cdc7d0}
+.gd-gain{margin-top:20px;padding:16px;border:1px solid var(--purple-dark);border-radius:4px;background:radial-gradient(ellipse at 0 0,#c980d81f,transparent 60%),var(--surface)}
+.gd-gain-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}.gd-gain-h b{font:italic 800 26px/1 var(--font-display);text-transform:uppercase}
+.gd-ilist{display:grid;gap:10px}.gd-ilist>div{display:flex;align-items:center;gap:12px}.gd-ilist b{display:block;font-weight:600}.gd-ilist span{display:block;font-size:13.5px;color:var(--muted)}
+.gd-body>.actions{margin:0 0 18px}.gd-ilist+.actions{margin-top:22px!important}
+.gd-gate{font-size:12.5px;color:var(--muted);max-width:280px;text-align:right}
+.gd-foot .btn[disabled]{opacity:.45;cursor:not-allowed}
+.ib{display:grid;gap:16px}.ib-form{display:grid;gap:14px;padding:16px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+.ib-field{display:grid;gap:7px}.ib-field>span{font:700 10.5px/1.3 var(--font-ui);letter-spacing:.14em;text-transform:uppercase;color:#d8c8dc}
+.ib-field input{font:inherit;color:var(--white);background:var(--surface-alt);border:1px solid var(--line);border-radius:3px;height:42px;padding:0 12px}.ib-field input:focus{outline:none;border-color:var(--purple)}
+.ib-chips{display:flex;flex-wrap:wrap;gap:7px}.ib-chip{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface-alt);font-size:13px;font-weight:600;color:var(--muted)}
+.ib-chip:hover{color:var(--white);border-color:#5a4d60}.ib-chip[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:var(--background)}
+.ib-chip[data-class=hypercar][aria-pressed=true]{background:var(--hy);border-color:var(--hy);color:#fff}.ib-chip[data-class=lmp2][aria-pressed=true]{background:var(--lmp2);border-color:var(--lmp2);color:#fff}.ib-chip[data-class=lmgt3][aria-pressed=true]{background:var(--gt3);border-color:var(--gt3);color:#fff}
+.ib-preview{border:1px solid var(--line);border-radius:6px;background:#121015;overflow:hidden}
+.ib-preview-h{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line-soft);font-size:13px}.ib-preview-h .gd-ic{color:var(--purple)}.ib-preview-h span{color:var(--dimmed);margin-left:4px}
+.ib-msg{display:flex;gap:12px;padding:16px 14px}.ib-msg p{margin:0;font-size:15px;line-height:1.65;color:#ece6ef}
+.ib-avatar{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:#2a1e30;border:1px solid var(--purple-dark)}.ib-avatar svg{width:24px;height:16px;color:var(--purple)}
+.ib-blank{color:var(--purple);font-weight:600}
+.ib-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.ib-copy{background:var(--white);color:#141018}.ib-copy:hover{background:#e7dcea;color:#141018}.ib-copy[disabled]{opacity:.45;cursor:not-allowed}
+.ib-sent{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--purple-dark);border-radius:4px;background:var(--purple-glow);font-weight:600;cursor:pointer}
+.ib-sent input{width:20px;height:20px;accent-color:var(--purple)}.ib-sent.is-off{opacity:.5;cursor:not-allowed;border-color:var(--line);background:transparent}
+@media(max-width:620px){.gd-branches{padding-left:20px}.gd-branch{padding:12px}.gd-branch:before{left:-14px;width:14px}.gd-branch:after{left:-19px}.gd-gate{text-align:left}.gd-foot{flex-wrap:wrap}}
 #guide progress{width:100%;height:5px;accent-color:var(--purple);margin:20px 0 10px}#verification{margin:16px auto 0}#verification h2{font-size:28px}#verification .actions{margin-top:12px}</style><link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEpElEQVR42u1aXYhVVRT+1rk3o5EGlcSXMiEbyocY0IEZxCCICAIV9M2oh14sFGOgQnwYIcgIneZhIOhBop+3XooeAjFBJFIf7KmCfqRCQTBJmaFx5p7z+bK2LLb33jk/+9wz0v7gcOacOftnrf2tv70vEBERERERERERERHxf4TU2TnJVoOyUUSy5kYnpenVJSnLLYLUNbCIkOQ4gCEAbED+30XkL51PoozgILTe0vvLbBZzJE+R3NWPlRJY+EREMpJbAPwAYDWADEDSAAPsmNMA3lYm1sMEZ28k2yQv6Cp0GmRApuMv6fP7tTpmQ/2PVoDwviKWSKYkn/GVkIQSXkRSknsB7AfQAdACVlSoTwC8FdwHGLvfDOAigOGQyg1FUJX1CoDNIrLgIlUSMNafBLBGnZ44h1PDVYUF6wA8bt+1q3papf4HAHbou3bNq5mpIpISDH5IF6m6CRjqjwH4yqx8nRngek/BeUOsM4EbAEZE5B9nAiF8wLB2ntZdWwDYCOAJAK8A2FNACal+cwbA8wCk0TohUOSZIHleQ126TCh0IfklPwzKfVb43DUx9T1DAM4C2NqHCamG5NMAXtC29/fqq9If0PsIyVua8GTeyqf67hrJTaYwqrf81HS4lfOSLu3t1SaZdGMZybbeT/TIPt3zrtrSYDvpQVSansISHf9pkrdN6ktTAxyzygqaCbpQaJ43ABgHMApgkwmN/WL6YwAe0ed5AJc1lU4ALAH4UTPMSyLSsam353/OAxgzeUILwDcAdmpfWdAq0GqU5G6SX5K8XmNR8zPJKVXyXVs2ZnBcv1vQ+2WS65UhSV2V3zjJ77s4niVTiva7FpS6HW3X6dLOt+urJF81JuCc4VH9/6L2OVaL3RvhXzN25yaeFShR+z13Q2rsmiRnvWjwrskHXu9n95VpT3LS23QoWp9TlTelE7chq4giThpHPKXvPql75Z81dE0LCu+E/Jfkc6bvNw2T8rJoUe+fah8zJP8g+XCvsFnJ26uWHyX5d870s9cWVccJT3KVofChEkpwTJgmeYzkRPBkx8T5hOR3Fba7XJv91nY90zpYgQlH/H5D2/17ntaLwLX5sJdzMuMcKDiO9UPvBHV+xu73BRD+827ZXA8lzHirO3glmETjKZI3exQbeWl/juTqfsIbc3NKmG2MCS57IjlE8qeSTi81GdnGvM7JZm6NKcGsQtk9/kwVMGc8c6vMoWZFJewu7BiN8G+UtPvMtNlZdhU8JXxb0ifcLjQHQ71tJOdVkKJ27yZ5uKozUjNM1H+cMguSFTDBRbMf0M4z2BqSv5a0e7fyHy/n8Us44yGSnxVMwfMrwdDtC9MoK3A54U8bJxpqzzExfx81wttzv17zcknVTT21vtcfGeEnK9bsvymDgtfgnk/YroouimskR61SxRxwjAP4WndPEnO8lffQ4SqAvSLyi79TFLooM7tBE3o+sAPAk8vsJqcAHgTwJ4AX9ZxQxDvgaBmBmHPLzH03LyKL7sSl5r3Be37yQnJtnzm79xmAVQDmROS/uiY2yK3xpGrKKyEPNwbyI6QAhzNNzjMiIiIiIiIiIiIiYmXgDtu939Y2aKLcAAAAAElFTkSuQmCC"><link rel="apple-touch-icon" href="data:image/png;base64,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"></head><body>
 
 <!-- LOGO: wspólny kontur znaku. Warianty kolorystyczne dziedziczą kolor miejsca użycia. -->
@@ -269,7 +303,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);border-bottom:
 
 <nav id="nav"><a href="#home"></a><a href="#calendar"></a><a href="#entries" hidden></a><a href="#strategy" hidden></a><div class="aboutgroup"><a href="#about"></a><button id="subToggle" aria-controls="submenu" aria-expanded="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><div id="submenu" class="sub" hidden><a href="#drivers"></a></div></div></nav>
 
-<div id="account"><button class="login" id="login"><svg aria-hidden="true"><use href="#discord"/></svg><span></span></button><div id="accountPanel" hidden><strong id="accountName"></strong><button id="logout" type="button"></button></div></div><button id="hamb" aria-controls="nav" aria-expanded="false">☰</button></div></header>
+<div id="account"><button class="login" id="login"><svg aria-hidden="true"><use href="#discord"/></svg><span></span></button><div id="accountPanel" hidden><strong id="accountName"></strong><button id="guideOpen" type="button"></button><button id="logout" type="button"></button></div></div><button id="hamb" aria-controls="nav" aria-expanded="false">☰</button></div></header>
 
 <section id="verification" class="wrap panel" aria-live="polite" hidden></section><p class="wrap note" id="feedNotice" role="status" hidden></p><main id="main" class="wrap" tabindex="-1"></main><footer><div class="wrap foot"><a class="identity" href="#home"><svg aria-hidden="true"><use href="#rwin-mark"/></svg>RWIN RACING</a><div class="socials">
 
@@ -481,7 +515,7 @@ function sessionTime(iso){
 
 const navLabels=()=>({home:t('Strona główna','Home'),calendar:t('Kalendarz','Calendar'),entries:t('Moje zapisy','My entries'),strategy:t('Strategia','Strategy'),about:'About us',drivers:t('Kierowcy','Drivers')});
 
-const categories=()=>({all:t('Wszystkie','All'),special:'Special Events',weekly:'Weekly Races',championship:'Championship',training:t('Treningi zespołu','Team practice')});
+const categories=()=>({all:t('Wszystkie','All'),special:'Special Events',weekly:'Weekly Races',championship:'Championship',training:t('Treningi','Practice')});
 
 const CLASS_NAMES={hypercar:'Hypercar',lmp2:'LMP2',lmgt3:'LMGT3'};
 
@@ -1012,6 +1046,7 @@ function paintAccount() {
   button.setAttribute('aria-controls','accountPanel');
   $('#accountName').textContent = name;
   $('#logout').textContent = t('Wyloguj','Sign out');
+  $('#guideOpen').textContent = t('Jak korzystać ze strony','How to use the site');
   const initial = Array.from(name.trim())[0]?.toLocaleUpperCase() || '?';
   button.textContent = initial;
   if (photo) {
@@ -1078,6 +1113,8 @@ function applyUser(user){
  if(user&&user.id!==deniedUser)deniedUser='';
  protectState();render();
  if(user)setTimeout(checkAccess,0);
+ let after=null;try{after=localStorage.getItem(GUIDE_AFTER);localStorage.removeItem(GUIDE_AFTER)}catch{}
+ if(user&&after)setTimeout(()=>openGuide(GUIDE().length-1),400);
 }
 async function checkAccess(){
  if(!accountUser||gateJob)return;
@@ -1374,88 +1411,207 @@ function strategyPage(){
 }
 
 // ---------- Przewodnik (okno po kliknięciu „Zaloguj”) ----------
-// Sektory jak na pomiarze czasu: przejechany = fioletowy. Na końcu światła startowe i logowanie.
-const GUIDE_KEY='rwin.guide.v2';
+// S1 Witaj · S2 Discord · S3 Przedstaw się (kreator, bez wysłania nie ma dalej) · S4 Logowanie · S5 Jak korzystać (po zalogowaniu)
+const GUIDE_KEY='rwin.guide.v3', GUIDE_AFTER='rwin.guide.after';
 let guideStep=0;
-function guideState(){try{const s=JSON.parse(localStorage.getItem(GUIDE_KEY)||'{}');return {max:Number.isInteger(s.max)?s.max:0,finished:!!s.finished}}catch{return {max:0,finished:false}}}
+function guideState(){
+ let s={};try{s=JSON.parse(localStorage.getItem(GUIDE_KEY)||'{}')}catch{}
+ const ib=s.ib||{};
+ return {max:Number.isInteger(s.max)?s.max:0,finished:!!s.finished,copied:!!s.copied,sent:!!s.sent,
+  ib:{name:String(ib.name||'').slice(0,40),form:ib.form==='f'?'f':'m',time:ib.time||'',classes:Array.isArray(ib.classes)?ib.classes:[],focus:Array.isArray(ib.focus)?ib.focus:[],team:ib.team||'',extra:String(ib.extra||'').slice(0,200)}};
+}
 function saveGuide(s){try{localStorage.setItem(GUIDE_KEY,JSON.stringify(s))}catch{}}
-const gChecks=items=>`<ul class="gd-checks">${items.map(([a,b])=>`<li><b>${a}</b>${b?`<span>${b}</span>`:''}</li>`).join('')}</ul>`;
+// Własne ikony RWIN: jedna kreska, kolor z CSS (fiolet)
+const GI={
+ helmet:'<path d="M4 15a8 8 0 0 1 16 0v2H4z"/><path d="M4 15h9l3-4"/><path d="M8 17v2h8v-2"/>',
+ flag:'<path d="M5 21V4"/><path d="M5 4h13v9H5"/><path d="M9 4v9M13 4v9M5 8.5h13"/>',
+ radar:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/><circle cx="12" cy="12" r="1"/>',
+ shield:'<path d="M12 3 4.5 6v6c0 4.4 3.2 7.8 7.5 9 4.3-1.2 7.5-4.6 7.5-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+ trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5A3.5 3.5 0 0 1 16.5 11"/><path d="M12 14v4M8 21h8M9 18h6"/>',
+ stopwatch:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M10 2.5h4M18.5 6.5l1.5-1.5"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L6.8 5M3.5 12l1.2 1.2 2.1-2.2M3.5 18l1.2 1.2 2.1-2.2"/>',
+ chart:'<path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/>',
+ headset:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a4 4 0 0 1-4 2h-2"/>',
+ tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+ home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 11h18"/>',
+ pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+ users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .3 5.5 2.7 5.5 5.8"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ hash:'<path d="M5 9h14M4 15h14M10 3 8 21M16 3l-2 18"/>'
+};
+const gIcon=(n,cls='gd-ic')=>`<span class="${cls}" aria-hidden="true"><svg viewBox="0 0 24 24">${GI[n]||''}</svg></span>`;
+const gBranches=items=>`<div class="gd-branches">${items.map(([ic,h,p])=>`<div class="gd-branch">${gIcon(ic)}<div><b>${h}</b><p>${p}</p></div></div>`).join('')}</div>`;
+const gIList=items=>`<div class="gd-ilist">${items.map(([ic,h,p])=>`<div>${gIcon(ic,'gd-ic sm')}<div><b>${h}</b>${p?`<span>${p}</span>`:''}</div></div>`).join('')}</div>`;
+
+// Kreator przedstawienia
+const IB=()=>({
+ time:[['m',t('kilku miesięcy','a few months')],['1',t('roku','a year')],['2',t('2 lat','2 years')],['3',t('3 lat','3 years')],['5',t('ponad 5 lat','over 5 years')]],
+ focus:[['safety',t('bezpieczeństwa','safety')],['pace',t('czasów','lap times')],['strategy',t('strategii','strategy')]],
+ team:[['competitive','competitive'],['fun','fun'],['both',t('competitive, ale z funem','competitive, but fun')]]
+});
+const joinList=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' '+t('i','and')+' '+a.at(-1);
+function introParts(ib){
+ const o=IB(), pick=(k,v)=>o[k].find(x=>x[0]===v)?.[1]||'';
+ const classes=['hypercar','lmp2','lmgt3'].filter(c=>ib.classes.includes(c)).map(c=>CLASS_NAMES[c]);
+ const focus=o.focus.filter(x=>ib.focus.includes(x[0])).map(x=>x[1]);
+ return {name:ib.name.trim(),time:pick('time',ib.time),classes:joinList(classes),many:classes.length>1,focus:joinList(focus),team:pick('team',ib.team),extra:ib.extra.trim(),form:ib.form};
+}
+function introMessage(ib,blank){
+ const p=introParts(ib), b=v=>v||blank;
+ return t(`Cześć, jestem ${b(p.name)}, jeżdżę od ${b(p.time)}, głównie ścigam się w ${p.many?'klasach':'klasie'} ${b(p.classes)}. W pierwszej kolejności stawiam na poprawę ${b(p.focus)}. ${p.form==='f'?'Przyszłam':'Przyszedłem'} tu, bo chcę znaleźć zespół ${b(p.team)}.`,
+  `Hi, I'm ${b(p.name)}, I've been racing for ${b(p.time)}, mostly in ${b(p.classes)}. My main focus is improving my ${b(p.focus)}. I'm here to find a ${b(p.team)} team.`)+(p.extra?' '+p.extra:'');
+}
+const introReady=ib=>{const p=introParts(ib);return !!(p.name&&p.time&&p.classes&&p.focus&&p.team)};
+function introPreviewHTML(ib){
+ const mark='\u0001';
+ return escapeHTML(introMessage(ib,mark)).split(mark).join(`<span class="ib-blank">&lt;${t('wypełnij','fill in')}&gt;</span>`);
+}
+function chips(key,options,selected,multi){
+ return `<div class="ib-chips">${options.map(([v,l])=>`<button type="button" class="ib-chip" data-ib="${key}" data-ib-value="${v}" ${key==='classes'?`data-class="${v}"`:''} aria-pressed="${multi?selected.includes(v):selected===v}">${l}</button>`).join('')}</div>`;
+}
+function introBuilder(s){
+ const ib=s.ib, o=IB(), intro=introLink();
+ return `<div class="ib">
+ <div class="ib-form">
+  <label class="ib-field"><span>${t('Imię i nazwisko / nick','Name / nickname')}</span><input id="ibName" maxlength="40" autocomplete="nickname" placeholder="${t('np. Marek Legnica','e.g. Mark Smith')}" value="${escapeHTML(ib.name)}"></label>
+  <div class="ib-field"><span>${t('Forma','Form')}</span>${chips('form',[['m',t('Przyszedłem','he')],['f',t('Przyszłam','she')]],ib.form)}</div>
+  <div class="ib-field"><span>${t('Jeżdżę od','Racing for')}</span>${chips('time',o.time,ib.time)}</div>
+  <div class="ib-field"><span>${t('Klasa','Class')}</span>${chips('classes',[['hypercar','Hypercar'],['lmp2','LMP2'],['lmgt3','LMGT3']],ib.classes,true)}</div>
+  <div class="ib-field"><span>${t('Stawiam na poprawę','I want to improve')}</span>${chips('focus',o.focus,ib.focus,true)}</div>
+  <div class="ib-field"><span>${t('Szukam zespołu','Team I want')}</span>${chips('team',o.team,ib.team)}</div>
+  <label class="ib-field"><span>${t('Coś od siebie (opcjonalnie)','Anything else (optional)')}</span><input id="ibExtra" maxlength="200" placeholder="${t('np. Sprzęt: Fanatec CSL DD, ulubiony tor: Spa','e.g. Gear: Fanatec CSL DD, favourite track: Spa')}" value="${escapeHTML(ib.extra)}"></label>
+ </div>
+ <div class="ib-preview"><div class="ib-preview-h">${gIcon('hash','gd-ic xs')}<b>o-mnie</b><span>${t('podgląd wiadomości','message preview')}</span></div>
+  <div class="ib-msg"><span class="ib-avatar" aria-hidden="true"><svg><use href="#rwin-mark"/></svg></span><p id="ibPreview">${introPreviewHTML(ib)}</p></div></div>
+ <div class="ib-actions"><button type="button" class="btn ib-copy" data-ib-copy ${introReady(ib)?'':'disabled'}>${s.copied?'✓ '+t('Skopiowano','Copied'):t('Kopiuj wiadomość','Copy message')}</button>
+  <a class="btn outline" href="${intro||invite}" target="_blank" rel="noopener">${icon('discord')}${t('Otwórz #o-mnie','Open #o-mnie')}</a>
+  <span class="race-note">${t('Skopiuj wiadomość i wklej ją na kanale „O mnie” na Discordzie.','Copy the message and paste it in the “O mnie” channel on Discord.')}</span></div>
+ <label class="ib-sent ${s.copied?'':'is-off'}"><input type="checkbox" id="ibSent" ${s.sent?'checked':''} ${s.copied?'':'disabled'}><span>${t('Wysłałem wiadomość na #o-mnie','I posted my message in #o-mnie')}</span></label>
+ </div>`;
+}
+function updateIntro(){
+ const s=guideState(), p=$('#ibPreview');if(!p)return;
+ p.innerHTML=introPreviewHTML(s.ib);
+ const c=$('[data-ib-copy]');if(c)c.disabled=!introReady(s.ib);
+}
+async function copyIntro(){
+ const s=guideState();if(!introReady(s.ib))return;
+ const text=introMessage(s.ib,'');
+ let ok=false;
+ try{await navigator.clipboard.writeText(text);ok=true}catch{
+   const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';$('#guide').append(ta);ta.select();
+   try{ok=document.execCommand('copy')}catch{}ta.remove();
+ }
+ if(!ok){showToast(t('Nie udało się skopiować. Zaznacz tekst podglądu i skopiuj ręcznie.','Copy failed. Select the preview text and copy it manually.'));return}
+ s.copied=true;saveGuide(s);paintGuide('[data-ib-copy]');
+ showToast(t('Skopiowano! Wklej wiadomość na #o-mnie.','Copied! Paste it in #o-mnie.'));
+}
+
 function GUIDE(){
- const intro=introLink();
  return [
- {tag:t('Witaj','Welcome'),title:t('Witaj w RWIN','Welcome to RWIN'),
-  lead:t('Międzynarodowy zespół simracingowy założony w Polsce. Ścigamy się razem w wyścigach długodystansowych w Le Mans Ultimate i chętnie przyjmujemy kierowców na każdym poziomie.','An international sim racing team founded in Poland. We race endurance events together in Le Mans Ultimate and welcome drivers of every level.'),
-  body:()=>`<div class="gd-stats"><div><b>LMU</b><span>Le Mans Ultimate</span></div><div><b>3</b><span>${t('klasy: Hypercar, LMP2, LMGT3','classes: Hypercar, LMP2, LMGT3')}</span></div><div><b>4</b><span>${t('kategorie: Special, Weekly, Championship, Treningi','categories: Special, Weekly, Championship, Practice')}</span></div></div>`
-   +gChecks([[t('Wspólne starty','Team races'),t('Special Events, Weekly Races i championshipy','Special Events, Weekly Races and championships')],[t('Treningi zespołu','Team practice'),t('przed ważnymi wyścigami','before big races')],[t('Zapisy i lineupy','Entries and line-ups'),t('prosto ze strony','right from the site')]])},
+ {tag:t('Witaj','Welcome'),title:t('Witaj','Welcome'),
+  lead:t('Miło, że tu jesteś! Niezależnie od tego, czy stawiasz pierwsze kroki w simracingu, czy masz już za sobą setki wyścigów, u nas znajdziesz miejsce dla siebie. Poznaj nas bliżej i przekonaj się, jak wygląda ściganie w barwach RWIN.','Great to have you here! Whether you are taking your first steps in sim racing or have hundreds of races behind you, there is a place for you with us. Get to know us and see what racing in RWIN colours looks like.'),
+  body:()=>gBranches([
+   ['helmet',t('Kim jesteśmy?','Who are we?'),t('RWIN Racing to międzynarodowy zespół simracingowy założony w Polsce. Łączy nas pasja do motorsportu, rywalizacji i ciągłego rozwoju.','RWIN Racing is an international sim racing team founded in Poland, united by a passion for motorsport, competition and constant improvement.')],
+   ['flag',t('Co robimy?','What do we do?'),t('Ścigamy się w wyścigach długodystansowych w Le Mans Ultimate: Special Events, Weekly Races, championshipy i wspólne treningi.','We race endurance events in Le Mans Ultimate: Special Events, Weekly Races, championships and team practice.')],
+   ['radar',t('Kogo szukamy?','Who are we looking for?'),t('Kierowców na każdym poziomie, którzy chcą się rozwijać, jeździć czysto i działać w zespole.','Drivers of every level who want to improve, race clean and work as a team.')],
+   ['shield',t('Nasz kodeks','Our code'),t('Czysta jazda, szacunek na torze i na Discordzie, punktualność i pomoc innym.','Clean racing, respect on track and on Discord, punctuality and helping others.')]])
+   +`<div class="gd-gain"><div class="gd-gain-h">${gIcon('trophy')}<b>${t('Co zyskujesz?','What do you get?')}</b></div>${gIList([
+   ['flag',t('Wspólne starty','Team races'),t('Special Events, Weekly i championshipy','Special Events, Weekly and championships')],
+   ['stopwatch',t('Treningi','Practice'),t('przygotowanie przed ważnymi wyścigami','preparation before big races')],
+   ['list',t('Zapisy i lineupy','Entries and line-ups'),t('prosto ze strony RWIN','right from the RWIN site')],
+   ['chart',t('Strategia','Strategy'),t('planer stintów i paliwa (wkrótce)','stint and fuel planner (soon)')],
+   ['headset',t('Społeczność','Community'),t('Discord i wspólne kanały głosowe','Discord and voice channels')]])}</div>`},
  {tag:'Discord',title:t('Wskakuj na Discorda','Hop on Discord'),
   lead:t('Na serwerze dzieje się wszystko: ogłoszenia, zapisy i rozmowy w trakcie wyścigów. Twoje konto na stronie też działa przez Discorda.','Everything happens on the server: announcements, entries and race comms. Your site account works through Discord too.'),
   body:()=>`<div class="actions"><a class="btn" href="${invite}" target="_blank" rel="noopener">${icon('discord')}${t('Dołącz do serwera RWIN','Join the RWIN server')} ↗</a></div>`
-   +gChecks([[t('Nick jak w grze','In-game nickname'),t('żeby łatwo Cię znaleźć na torze','so we can find you on track')],[t('Powiadomienia z ogłoszeń','Announcement notifications'),t('nie przegapisz żadnego eventu','never miss an event')]])},
+   +gIList([['tag',t('Nick jak w grze','In-game nickname'),t('żeby łatwo Cię znaleźć na torze','so we can find you on track')],
+    ['bell',t('Powiadomienia z ogłoszeń','Announcement notifications'),t('nie przegapisz żadnego eventu','never miss an event')],
+    ['headset',t('Kanały głosowe','Voice channels'),t('wpadaj podczas wspólnych startów i treningów','join during team races and practice')]])},
  {tag:t('Przedstawienie','Intro'),title:t('Przedstaw się','Introduce yourself'),
-  lead:t('Kilka słów na kanale przedstawień to warunek: dopiero wtedy bot odblokuje Twoje konto na stronie.','A few words in the introductions channel are required: only then does the bot unlock your site account.'),
-  body:()=>`<div class="gd-template"><span>${t('Przykład','Example')}</span><p>${t('Cześć! Jestem <b>Kuba</b> (w grze: K. Nowak), jeżdżę od 2 lat, najbardziej lubię <b>LMGT3</b> i <b>Spa</b>. Sprzęt: Fanatec CSL DD.','Hi! I’m <b>Jake</b> (in game: J. Smith), racing for 2 years, love <b>LMGT3</b> and <b>Spa</b>. Gear: Fanatec CSL DD.')}</p></div>`
-   +(intro?`<div class="actions"><a class="btn outline" href="${intro}" target="_blank" rel="noopener">${t('Otwórz kanał przedstawień','Open introductions channel')} ↗</a></div>`:'')},
- {tag:t('Zasady','Rules'),title:t('Zasady w boksie','Rules of the pit box'),
-  lead:t('Proste zasady, dzięki którym na serwerze i w trakcie wyścigów jest dobrze dla wszystkich.','Simple rules that keep the server and races good for everyone.'),
-  body:()=>`<div class="gd-split"><div><h3>${t('Na Discordzie','On Discord')}</h3>${gChecks([[t('Szacunek dla każdego','Respect everyone')],[t('Bez spamu i reklam','No spam or ads')],[t('Pisz na właściwych kanałach','Use the right channels')],[t('Problemy zgłaszaj przez panel zgłoszeń','Report issues via the ticket panel')]])}</div>
-   <div><h3>${t('Na kanałach głosowych','On voice')}</h3>${gChecks([[t('Push-to-talk lub redukcja szumów','Push-to-talk or noise suppression')],[t('W wyścigu tylko komunikaty z toru','Race calls only during races')],[t('Krótko: kto, gdzie, co','Short: who, where, what')],[t('Bez muzyki w tle','No background music')]])}</div></div>`},
- {tag:t('Sprzęt','Setup'),title:t('Przygotuj kokpit','Set up your cockpit'),
-  lead:t('Dobre FOV pomaga ocenić prędkość i punkty hamowania. LMU używa pionowego FOV: policz swoje i wpisz w ustawieniach widoku z kokpitu.','Correct FOV helps judge speed and braking points. LMU uses vertical FOV: calculate yours and enter it in the cockpit view settings.'),
-  body:()=>`<div class="fov"><label>${t('Przekątna (cale)','Diagonal (in)')}<input type="number" id="fovDiag" min="10" max="100" step="0.5" value="27"></label>
-   <label>${t('Proporcje','Aspect')}<select id="fovRatio"><option value="16:9">16:9</option><option value="21:9">21:9</option><option value="32:9">32:9</option><option value="16:10">16:10</option></select></label>
-   <label>${t('Odległość oczu (cm)','Eye distance (cm)')}<input type="number" id="fovDist" min="20" max="300" step="1" value="70"></label><output id="fovOut" class="fov-out"></output></div>
-   <h3 class="gd-h3">${t('Przypisz na kierownicy','Map on your wheel')}</h3><div class="gd-keys">${[t('Ogranicznik pit','Pit limiter'),t('Światła','Lights'),t('Wycieraczki','Wipers'),t('Balans hamulców ±','Brake bias ±'),'TC ±',t('ABS ± (LMGT3)','ABS ± (LMGT3)'),t('Menu pitstopu','Pit menu'),'Push-to-talk'].map(k=>`<kbd>${k}</kbd>`).join('')}</div>`},
+  lead:t('Ułóż swoją wiadomość, skopiuj ją i wyślij na kanale #o-mnie. Bez przedstawienia bot nie odblokuje Twojego konta na stronie.','Build your message, copy it and post it in #o-mnie. Without an intro the bot will not unlock your site account.'),
+  body:()=>introBuilder(guideState()),gate:()=>guideState().sent,gateMsg:()=>t('Najpierw wyślij wiadomość na #o-mnie i zaznacz „Wysłałem”.','First post your message in #o-mnie and tick “I posted”.')},
  {tag:t('Start','Start'),title:t('Na start!','Lights out!'),
-  lead:t('Zaloguj się przez Discord. Bot sprawdzi, czy jesteś na serwerze, czy się przedstawiłeś i czy masz rolę kierowcy. Kierowcy zapisują się na wyścigi prosto z kalendarza.','Sign in with Discord. The bot checks you are on the server, introduced yourself and have the driver role. Drivers sign up for races straight from the calendar.'),
-  body:()=>`<div class="gd-lights" aria-hidden="true">${'<i></i>'.repeat(5)}</div>`+(accountUser?`<p class="gd-done">✓ ${t('Jesteś zalogowany.','You are signed in.')}</p>`:`<div class="actions"><button class="login gd-go" data-guide-login>${icon('discord')}${t('Zaloguj','Sign in')}</button></div>`)}
+  lead:t('Zaloguj się przez Discord. Bot sprawdzi, czy jesteś na serwerze, czy się przedstawiłeś i czy masz rolę kierowcy.','Sign in with Discord. The bot checks you are on the server, introduced yourself and have the driver role.'),
+  body:()=>`<div class="gd-lights" aria-hidden="true">${'<i></i>'.repeat(5)}</div>`+(accountUser?`<p class="gd-done">✓ ${t('Jesteś zalogowany. Dalej pokażemy, jak korzystać ze strony.','You are signed in. Next: how to use the site.')}</p>`:`<div class="actions"><button class="login gd-go" data-guide-login>${icon('discord')}${t('Zaloguj','Sign in')}</button></div>`),
+  gate:()=>!!accountUser,gateMsg:()=>t('Zaloguj się, żeby zobaczyć instrukcję.','Sign in to see the instructions.')},
+ {tag:t('Strona','Site'),title:t('Jak korzystać ze strony','Using the site'),
+  lead:t('Krótka instrukcja: gdzie co jest i jak zapisać się na wyścig.','A short tour: where things are and how to sign up for a race.'),
+  body:()=>gIList([
+   ['home',t('Strona główna','Home'),t('najbliższy event z odliczaniem do startu i listą zapisanych','the next event with a countdown and who has signed up')],
+   ['cal',t('Kalendarz','Calendar'),t('wszystkie wyścigi i filtry kategorii; kliknij wyścig, żeby zobaczyć szczegóły; minione dni są szare','all races and category filters; click a race for details; past days are grey')],
+   ['pen',t('Zapisz się','Sign up'),t('w szczegółach wyścigu wybierz klasy, dni i godziny startów; pilnuj terminu „Zapisy do”','in race details pick classes, days and start times; watch the “Sign-ups until” deadline')],
+   ['list',t('Moje zapisy','My entries'),t('Twoje zapisy; edytuj albo wypisz się przed zamknięciem zapisów','your entries; edit or leave before sign-ups close')],
+   ['users',t('Kierowcy','Drivers'),t('About us → Kierowcy: karty i profile kierowców RWIN','About us → Drivers: RWIN driver cards and profiles')],
+   ['lock',t('Status konta','Account status'),t('„Czekamy na przedstawienie” = napisz na #o-mnie; zapisy odblokowuje rola kierowcy','“Waiting for your introduction” = post in #o-mnie; the driver role unlocks entries')]])
+   +`<div class="actions"><button class="btn gd-go" data-guide-close>${t('Do roboty!','Let’s go!')} 🏁</button></div>`}
  ];
 }
-function paintGuide(){
- const steps=GUIDE(), s=guideState(), i=Math.min(Math.max(guideStep,0),steps.length-1), cur=steps[i], last=i===steps.length-1;
- const num=String(i+1).padStart(2,'0');
+function maxReachable(s){ // dalej niż S3 tylko po wysłaniu, S5 tylko po zalogowaniu
+ const steps=GUIDE();let m=0;
+ while(m<steps.length-1&&(!steps[m].gate||steps[m].gate()))m++;
+ return accountUser?steps.length-1:m;
+}
+function paintGuide(focusSel){
+ const steps=GUIDE(), s=guideState(), reach=maxReachable(s);
+ const i=Math.min(Math.max(guideStep,0),steps.length-1), cur=steps[i], last=i===steps.length-1;
+ const blocked=cur.gate&&!cur.gate();
  $('#guideContent').innerHTML=`<div class="gd">
  <div class="gd-main">
-  <div class="gd-sectors" role="list" aria-label="${t('Postęp','Progress')}">${steps.map((x,n)=>`<button role="listitem" class="gd-sector${n<i||n<=s.max&&n!==i?' done':''}${n===i?' cur':''}" data-guide-step="${n}" ${n>s.max+1?'disabled':''} aria-label="${t('Sektor','Sector')} ${n+1}: ${x.title}"><i></i><span>S${n+1}</span></button>`).join('')}</div>
+  <div class="gd-sectors" style="--n:${steps.length}" role="list" aria-label="${t('Postęp','Progress')}">${steps.map((x,n)=>`<button role="listitem" class="gd-sector${n<i||n<=s.max&&n!==i&&n<=reach?' done':''}${n===i?' cur':''}" data-guide-step="${n}" ${n>reach?'disabled':''} aria-label="${t('Sektor','Sector')} ${n+1}: ${x.title}"><i></i><span>S${n+1}${n===steps.length-1&&!accountUser?' 🔒':''}</span></button>`).join('')}</div>
   <div class="gd-kicker"><span>${t('Sektor','Sector')} ${i+1} / ${steps.length}</span><span>${cur.tag}</span></div>
   <h2 id="guideTitle" tabindex="-1">${cur.title}</h2>
   <p class="gd-lead">${cur.lead}</p>
   <div class="gd-body">${cur.body()}</div>
   <div class="gd-foot">${i?`<button class="btn outline" data-guide-step="${i-1}">← ${t('Wstecz','Back')}</button>`:'<span></span>'}
-   ${last?'':`<div class="gd-foot-r">${s.finished||accountUser?'':`<button class="smalllink" data-guide-step="${steps.length-1}">${t('Pomiń','Skip')}</button>`}<button class="btn" data-guide-step="${i+1}">${t('Dalej','Next')} →</button></div>`}</div>
+   ${last?'':`<div class="gd-foot-r">${blocked?`<span class="gd-gate">${cur.gateMsg()}</span>`:''}<button class="btn" data-guide-step="${i+1}" ${blocked?'disabled':''}>${t('Dalej','Next')} →</button></div>`}</div>
  </div>
  <div class="gd-poster" aria-hidden="true"><span class="crop"></span><div class="gd-poster-top"><span>RWIN RACING</span><span>${t('PRZEWODNIK','GUIDE')}</span></div>
-  <div class="gd-num">${num}</div><svg class="gd-mark"><use href="#rwin-mark"/></svg>
+  <div class="gd-num">${String(i+1).padStart(2,'0')}</div><svg class="gd-mark"><use href="#rwin-mark"/></svg>
   <div class="gd-poster-bottom"><span class="serial"></span><span>${cur.tag.toUpperCase()}</span><span class="ticks"></span></div></div>
  </div>`;
  $('#guideClose').setAttribute('aria-label',t('Zamknij','Close'));
- updateFov();
+ if(focusSel)$('#guideContent').querySelector(focusSel)?.focus();
 }
 function guideGo(n){
  const steps=GUIDE().length, s=guideState();
- guideStep=Math.min(Math.max(n,0),steps-1);
+ guideStep=Math.min(Math.max(n,0),maxReachable(s));
  if(guideStep>s.max)s.max=guideStep;
- if(guideStep===steps-1)s.finished=true;
+ if(guideStep>=3)s.finished=true;
  saveGuide(s);paintGuide();
- const g=$('#guide');g.scrollTop=0;$('#guideTitle')?.focus({preventScroll:true});
+ $('#guide').scrollTop=0;$('#guideTitle')?.focus({preventScroll:true});
 }
-function openGuide(){
- const s=guideState();
- guideStep=s.finished?GUIDE().length-1:Math.min(s.max,GUIDE().length-1);
+function openGuide(step){
+ const s=guideState(), steps=GUIDE().length;
+ guideStep=Number.isInteger(step)?step:accountUser?steps-1:s.finished&&s.sent?3:Math.min(s.max,maxReachable(s));
  paintGuide();if(!$('#guide').open)$('#guide').showModal();
  $('#guideTitle')?.focus({preventScroll:true});
 }
 const loginOrGuide=()=>openGuide();
-function updateFov(){
- const out=$('#fovOut');if(!out)return;
- const diag=Number($('#fovDiag').value), dist=Number($('#fovDist').value), [w,h]=$('#fovRatio').value.split(':').map(Number);
- if(!(diag>0&&dist>0)){out.textContent='—';return}
- const height=diag*2.54*h/Math.hypot(w,h), fov=2*Math.atan(height/2/dist)*180/Math.PI;
- out.innerHTML=`<span>${t('Pionowe FOV','Vertical FOV')}</span><b>${fov.toFixed(1)}°</b>`;
-}
+function updateFov(){}
 $('#guide').addEventListener('keydown',e=>{
  if(e.target.matches('input,select,textarea'))return;
- if(e.key==='ArrowRight'&&guideStep<GUIDE().length-1&&guideStep<=guideState().max)guideGo(guideStep+1);
+ if(e.key==='ArrowRight'&&guideStep<maxReachable(guideState()))guideGo(guideStep+1);
  else if(e.key==='ArrowLeft'&&guideStep>0)guideGo(guideStep-1);
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='ibName'||e.target.id==='ibExtra'){const s=guideState();s.ib[e.target.id==='ibName'?'name':'extra']=e.target.value;s.copied=false;s.sent=false;saveGuide(s);updateIntro();
+   const c=$('[data-ib-copy]');if(c)c.textContent=t('Kopiuj wiadomość','Copy message');const sent=$('#ibSent');if(sent){sent.checked=false;sent.disabled=true;sent.closest('label').classList.add('is-off')}
+   const next=$('.gd-foot-r [data-guide-step]');if(next)next.disabled=true;}
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='ibSent'){const s=guideState();s.sent=e.target.checked&&s.copied;saveGuide(s);paintGuide('#ibSent')}
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.ib){const s=guideState(), k=b.dataset.ib, v=b.dataset.ibValue;
+   if(k==='classes'||k==='focus'){const a=s.ib[k];s.ib[k]=a.includes(v)?a.filter(x=>x!==v):[...a,v]}else s.ib[k]=v;
+   s.copied=false;s.sent=false;saveGuide(s);paintGuide(`[data-ib="${k}"][data-ib-value="${v}"]`)}
+ else if(b.hasAttribute('data-ib-copy'))copyIntro();
+ else if(b.hasAttribute('data-guide-close'))$('#guide').close();
+ else if(b.id==='guideOpen'){closeAccount();openGuide(GUIDE().length-1)}
 });
 
 document.addEventListener('input',e=>{
@@ -1466,7 +1622,7 @@ document.addEventListener('change',e=>{if(e.target.id==='fovRatio')updateFov()})
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.guideStep!==undefined)guideGo(Number(b.dataset.guideStep));
- else if(b.hasAttribute('data-guide-login')){$('#guide').close();startDiscordLogin()}
+ else if(b.hasAttribute('data-guide-login')){try{localStorage.setItem(GUIDE_AFTER,'1')}catch{}$('#guide').close();startDiscordLogin()}
  else if(b.dataset.signup)openSignup(b.dataset.signup);
  else if(b.dataset.slot&&signupDraft){const s=signupDraft.slots;s.has(b.dataset.slot)?s.delete(b.dataset.slot):s.add(b.dataset.slot);signupDraft.msg='';paintSignup(`[data-slot="${CSS.escape(b.dataset.slot)}"]`)}
  else if(b.dataset.slotDay&&signupDraft){const e2=EVENTS.find(x=>x.id===signupDraft.id), day=(e2.sessions||[]).filter(s=>dateKey(new Date(s))===b.dataset.slotDay), all=day.every(s=>signupDraft.slots.has(s));
