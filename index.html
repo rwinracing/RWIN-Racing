@@ -250,9 +250,9 @@ footer{background:var(--surface);border-top:1px solid var(--line);border-bottom:
 .gd-poster{position:sticky;top:0;align-self:start;height:calc(94dvh - 6px);max-height:100%}
 @media(max-width:780px){.gd-poster{position:relative;height:auto}}
 #guideOpen{width:100%;text-align:start;min-height:44px;padding:8px 10px;border-top:1px solid var(--line);font-size:14px}#guideOpen:hover{background:var(--surface-hover)}
-.gd-ic{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--purple-dark);border-radius:6px;background:linear-gradient(145deg,#c980d82e,#c980d80d);color:var(--purple)}
-.gd-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.gd-ic.sm{width:36px;height:36px}.gd-ic.sm svg{width:18px;height:18px}.gd-ic.xs{width:22px;height:22px;border:0;background:none}.gd-ic.xs svg{width:16px;height:16px}
+.gd-ic{display:grid!important;place-items:center;flex:none;width:48px;height:48px;border:1px solid #8a4f96;border-radius:8px;background:linear-gradient(145deg,#c980d840,#c980d814);color:#e3a8ef!important;box-shadow:0 0 14px #c980d826}
+.gd-ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gd-ic.sm{width:40px;height:40px}.gd-ic.sm svg{width:23px;height:23px}.gd-ic.xs{width:22px;height:22px;border:0;background:none}.gd-ic.xs svg{width:16px;height:16px}
 .gd-branches{position:relative;display:grid;gap:12px;padding-left:26px}
 .gd-branches:before{content:"";position:absolute;left:6px;top:22px;bottom:22px;width:2px;background:linear-gradient(var(--purple),var(--purple-dark))}
 .gd-branch{position:relative;display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
@@ -261,7 +261,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);border-bottom:
 .gd-branch b{display:block;font:italic 800 22px/1.1 var(--font-display);text-transform:uppercase}.gd-branch p{margin:4px 0 0;font-size:14px;color:#cdc7d0}
 .gd-gain{margin-top:20px;padding:16px;border:1px solid var(--purple-dark);border-radius:4px;background:radial-gradient(ellipse at 0 0,#c980d81f,transparent 60%),var(--surface)}
 .gd-gain-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}.gd-gain-h b{font:italic 800 26px/1 var(--font-display);text-transform:uppercase}
-.gd-ilist{display:grid;gap:10px}.gd-ilist>div{display:flex;align-items:center;gap:12px}.gd-ilist b{display:block;font-weight:600}.gd-ilist span{display:block;font-size:13.5px;color:var(--muted)}
+.gd-ilist{display:grid;gap:10px}.gd-ilist>div{display:flex;align-items:center;gap:12px}.gd-ilist b{display:block;font-weight:600}.gd-ilist>div>div>span{display:block;font-size:13.5px;color:var(--muted)}
 .gd-body>.actions{margin:0 0 18px}.gd-ilist+.actions{margin-top:22px!important}
 .gd-gate{font-size:12.5px;color:var(--muted);max-width:280px;text-align:right}
 .gd-foot .btn[disabled]{opacity:.45;cursor:not-allowed}
@@ -280,6 +280,10 @@ footer{background:var(--surface);border-top:1px solid var(--line);border-bottom:
 .ib-sent{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--purple-dark);border-radius:4px;background:var(--purple-glow);font-weight:600;cursor:pointer}
 .ib-sent input{width:20px;height:20px;accent-color:var(--purple)}.ib-sent.is-off{opacity:.5;cursor:not-allowed;border-color:var(--line);background:transparent}
 @media(max-width:620px){.gd-branches{padding-left:20px}.gd-branch{padding:12px}.gd-branch:before{left:-14px;width:14px}.gd-branch:after{left:-19px}.gd-gate{text-align:left}.gd-foot{flex-wrap:wrap}}
+.ib-code{display:block;margin-top:8px;font:600 13px/1.4 ui-monospace,Consolas,monospace;color:var(--purple);letter-spacing:.04em}
+.ib-status{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:4px;color:var(--muted);font-size:14px}
+.ib-status.wait{border-color:var(--purple-dark);background:var(--purple-glow);color:var(--white)}.ib-status.ok{border-color:#30a46c;background:#30a46c1f;color:#a9e3c4;font-weight:600}.ib-status b{color:var(--purple)}
+.ib-spin{flex:none;width:16px;height:16px;border:2px solid #c980d855;border-top-color:var(--purple);border-radius:50%;animation:ibspin .8s linear infinite}@keyframes ibspin{to{transform:rotate(360deg)}}
 #guide progress{width:100%;height:5px;accent-color:var(--purple);margin:20px 0 10px}#verification{margin:16px auto 0}#verification h2{font-size:28px}#verification .actions{margin-top:12px}</style><link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEpElEQVR42u1aXYhVVRT+1rk3o5EGlcSXMiEbyocY0IEZxCCICAIV9M2oh14sFGOgQnwYIcgIneZhIOhBop+3XooeAjFBJFIf7KmCfqRCQTBJmaFx5p7z+bK2LLb33jk/+9wz0v7gcOacOftnrf2tv70vEBERERERERERERHxf4TU2TnJVoOyUUSy5kYnpenVJSnLLYLUNbCIkOQ4gCEAbED+30XkL51PoozgILTe0vvLbBZzJE+R3NWPlRJY+EREMpJbAPwAYDWADEDSAAPsmNMA3lYm1sMEZ28k2yQv6Cp0GmRApuMv6fP7tTpmQ/2PVoDwviKWSKYkn/GVkIQSXkRSknsB7AfQAdACVlSoTwC8FdwHGLvfDOAigOGQyg1FUJX1CoDNIrLgIlUSMNafBLBGnZ44h1PDVYUF6wA8bt+1q3papf4HAHbou3bNq5mpIpISDH5IF6m6CRjqjwH4yqx8nRngek/BeUOsM4EbAEZE5B9nAiF8wLB2ntZdWwDYCOAJAK8A2FNACal+cwbA8wCk0TohUOSZIHleQ126TCh0IfklPwzKfVb43DUx9T1DAM4C2NqHCamG5NMAXtC29/fqq9If0PsIyVua8GTeyqf67hrJTaYwqrf81HS4lfOSLu3t1SaZdGMZybbeT/TIPt3zrtrSYDvpQVSansISHf9pkrdN6ktTAxyzygqaCbpQaJ43ABgHMApgkwmN/WL6YwAe0ed5AJc1lU4ALAH4UTPMSyLSsam353/OAxgzeUILwDcAdmpfWdAq0GqU5G6SX5K8XmNR8zPJKVXyXVs2ZnBcv1vQ+2WS65UhSV2V3zjJ77s4niVTiva7FpS6HW3X6dLOt+urJF81JuCc4VH9/6L2OVaL3RvhXzN25yaeFShR+z13Q2rsmiRnvWjwrskHXu9n95VpT3LS23QoWp9TlTelE7chq4giThpHPKXvPql75Z81dE0LCu+E/Jfkc6bvNw2T8rJoUe+fah8zJP8g+XCvsFnJ26uWHyX5d870s9cWVccJT3KVofChEkpwTJgmeYzkRPBkx8T5hOR3Fba7XJv91nY90zpYgQlH/H5D2/17ntaLwLX5sJdzMuMcKDiO9UPvBHV+xu73BRD+827ZXA8lzHirO3glmETjKZI3exQbeWl/juTqfsIbc3NKmG2MCS57IjlE8qeSTi81GdnGvM7JZm6NKcGsQtk9/kwVMGc8c6vMoWZFJewu7BiN8G+UtPvMtNlZdhU8JXxb0ifcLjQHQ71tJOdVkKJ27yZ5uKozUjNM1H+cMguSFTDBRbMf0M4z2BqSv5a0e7fyHy/n8Us44yGSnxVMwfMrwdDtC9MoK3A54U8bJxpqzzExfx81wttzv17zcknVTT21vtcfGeEnK9bsvymDgtfgnk/YroouimskR61SxRxwjAP4WndPEnO8lffQ4SqAvSLyi79TFLooM7tBE3o+sAPAk8vsJqcAHgTwJ4AX9ZxQxDvgaBmBmHPLzH03LyKL7sSl5r3Be37yQnJtnzm79xmAVQDmROS/uiY2yK3xpGrKKyEPNwbyI6QAhzNNzjMiIiIiIiIiIiIiYmXgDtu939Y2aKLcAAAAAElFTkSuQmCC"><link rel="apple-touch-icon" href="data:image/png;base64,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"></head><body>
 
 <!-- LOGO: wspólny kontur znaku. Warianty kolorystyczne dziedziczą kolor miejsca użycia. -->
@@ -1422,7 +1426,9 @@ let guideStep=0;
 function guideState(){
  let s={};try{s=JSON.parse(localStorage.getItem(GUIDE_KEY)||'{}')}catch{}
  const ib=s.ib||{};
- return {max:Number.isInteger(s.max)?s.max:0,finished:!!s.finished,copied:!!s.copied,sent:!!s.sent,
+ let code=/^[A-Z0-9]{6}$/.test(s.code||'')?s.code:'';
+ if(!code){code=Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n%32]).join('');try{localStorage.setItem(GUIDE_KEY,JSON.stringify({...s,code}))}catch{}}
+ return {max:Number.isInteger(s.max)?s.max:0,finished:!!s.finished,copied:!!s.copied,verified:!!s.verified,code,
   ib:{name:String(ib.name||'').slice(0,40),form:ib.form==='f'?'f':'m',time:ib.time||'',classes:Array.isArray(ib.classes)?ib.classes:[],focus:Array.isArray(ib.focus)?ib.focus:[],team:ib.team||'',extra:String(ib.extra||'').slice(0,200)}};
 }
 function saveGuide(s){try{localStorage.setItem(GUIDE_KEY,JSON.stringify(s))}catch{}}
@@ -1466,18 +1472,18 @@ function introParts(ib){
 function introMessage(ib,blank){
  const p=introParts(ib), b=v=>v||blank;
  return t(`Cześć, jestem ${b(p.name)}, jeżdżę od ${b(p.time)}, głównie ścigam się w ${p.many?'klasach':'klasie'} ${b(p.classes)}. W pierwszej kolejności stawiam na poprawę ${b(p.focus)}. ${p.form==='f'?'Przyszłam':'Przyszedłem'} tu, bo chcę znaleźć zespół ${b(p.team)}.`,
-  `Hi, I'm ${b(p.name)}, I've been racing for ${b(p.time)}, mostly in ${b(p.classes)}. My main focus is improving my ${b(p.focus)}. I'm here to find a ${b(p.team)} team.`)+(p.extra?' '+p.extra:'');
+  `Hi, I'm ${b(p.name)}, I've been racing for ${b(p.time)}, mostly in ${b(p.classes)}. My main focus is improving my ${b(p.focus)}. I'm here to find a ${b(p.team)} team.`)+(p.extra?' '+p.extra:'')+(ib.code?'\n'+t('Kod weryfikacji','Verification code')+': RWIN-'+ib.code:'');
 }
 const introReady=ib=>{const p=introParts(ib);return !!(p.name&&p.time&&p.classes&&p.focus&&p.team)};
 function introPreviewHTML(ib){
  const mark='\u0001';
- return escapeHTML(introMessage(ib,mark)).split(mark).join(`<span class="ib-blank">&lt;${t('wypełnij','fill in')}&gt;</span>`);
+ return escapeHTML(introMessage(ib,mark)).split(mark).join(`<span class="ib-blank">&lt;${t('wypełnij','fill in')}&gt;</span>`).replace(/\n(.*)$/,'<span class="ib-code">$1</span>');
 }
 function chips(key,options,selected,multi){
  return `<div class="ib-chips">${options.map(([v,l])=>`<button type="button" class="ib-chip" data-ib="${key}" data-ib-value="${v}" ${key==='classes'?`data-class="${v}"`:''} aria-pressed="${multi?selected.includes(v):selected===v}">${l}</button>`).join('')}</div>`;
 }
 function introBuilder(s){
- const ib=s.ib, o=IB(), intro=introLink();
+ const ib={...s.ib,code:s.code}, o=IB(), intro=introLink();
  return `<div class="ib">
  <div class="ib-form">
   <label class="ib-field"><span>${t('Imię i nazwisko / nick','Name / nickname')}</span><input id="ibName" maxlength="40" autocomplete="nickname" placeholder="${t('np. Marek Legnica','e.g. Mark Smith')}" value="${escapeHTML(ib.name)}"></label>
@@ -1493,24 +1499,26 @@ function introBuilder(s){
  <div class="ib-actions"><button type="button" class="btn ib-copy" data-ib-copy ${introReady(ib)?'':'disabled'}>${s.copied?'✓ '+t('Skopiowano','Copied'):t('Kopiuj wiadomość','Copy message')}</button>
   <a class="btn outline" href="${intro||invite}" target="_blank" rel="noopener">${icon('discord')}${t('Otwórz #o-mnie','Open #o-mnie')}</a>
   <span class="race-note">${t('Skopiuj wiadomość i wklej ją na kanale „O mnie” na Discordzie.','Copy the message and paste it in the “O mnie” channel on Discord.')}</span></div>
- <label class="ib-sent ${s.copied?'':'is-off'}"><input type="checkbox" id="ibSent" ${s.sent?'checked':''} ${s.copied?'':'disabled'}><span>${t('Wysłałem wiadomość na #o-mnie','I posted my message in #o-mnie')}</span></label>
+ <div class="ib-status ${s.verified?'ok':s.copied?'wait':''}" aria-live="polite">${s.verified?`✓ ${t('Bot potwierdził Twoje przedstawienie. Możesz iść dalej!','The bot confirmed your intro. You can continue!')}`
+  :s.copied?`<span class="ib-spin" aria-hidden="true"></span>${t('Czekamy, aż bot zobaczy Twoją wiadomość na #o-mnie (z kodem','Waiting for the bot to see your message in #o-mnie (with code')} <b>RWIN-${s.code}</b>)…`
+  :t('Skopiuj wiadomość i wyślij ją na #o-mnie. Bot sprawdzi kod weryfikacji i odblokuje „Dalej”.','Copy the message and post it in #o-mnie. The bot checks the code and unlocks “Next”.')}</div>
  </div>`;
 }
 function updateIntro(){
  const s=guideState(), p=$('#ibPreview');if(!p)return;
- p.innerHTML=introPreviewHTML(s.ib);
+ p.innerHTML=introPreviewHTML({...s.ib,code:s.code});
  const c=$('[data-ib-copy]');if(c)c.disabled=!introReady(s.ib);
 }
 async function copyIntro(){
  const s=guideState();if(!introReady(s.ib))return;
- const text=introMessage(s.ib,'');
+ const text=introMessage({...s.ib,code:s.code},'');
  let ok=false;
  try{await navigator.clipboard.writeText(text);ok=true}catch{
    const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';$('#guide').append(ta);ta.select();
    try{ok=document.execCommand('copy')}catch{}ta.remove();
  }
  if(!ok){showToast(t('Nie udało się skopiować. Zaznacz tekst podglądu i skopiuj ręcznie.','Copy failed. Select the preview text and copy it manually.'));return}
- s.copied=true;saveGuide(s);paintGuide('[data-ib-copy]');
+ s.copied=true;saveGuide(s);paintGuide('[data-ib-copy]');startIntroPoll();
  showToast(t('Skopiowano! Wklej wiadomość na #o-mnie.','Copied! Paste it in #o-mnie.'));
 }
 
@@ -1537,7 +1545,7 @@ function GUIDE(){
     ['headset',t('Kanały głosowe','Voice channels'),t('wpadaj podczas wspólnych startów i treningów','join during team races and practice')]])},
  {tag:t('Przedstawienie','Intro'),title:t('Przedstaw się','Introduce yourself'),
   lead:t('Ułóż swoją wiadomość, skopiuj ją i wyślij na kanale #o-mnie. Bez przedstawienia bot nie odblokuje Twojego konta na stronie.','Build your message, copy it and post it in #o-mnie. Without an intro the bot will not unlock your site account.'),
-  body:()=>introBuilder(guideState()),gate:()=>guideState().sent,gateMsg:()=>t('Najpierw wyślij wiadomość na #o-mnie i zaznacz „Wysłałem”.','First post your message in #o-mnie and tick “I posted”.')},
+  body:()=>introBuilder(guideState()),gate:()=>guideState().verified,gateMsg:()=>t('Czekamy na potwierdzenie od bota.','Waiting for the bot to confirm.')},
  {tag:t('Start','Start'),title:t('Na start!','Lights out!'),
   lead:t('Zaloguj się przez Discord. Bot sprawdzi, czy jesteś na serwerze, czy się przedstawiłeś i czy masz rolę kierowcy.','Sign in with Discord. The bot checks you are on the server, introduced yourself and have the driver role.'),
   body:()=>`<div class="gd-lights" aria-hidden="true">${'<i></i>'.repeat(5)}</div>`+(accountUser?`<p class="gd-done">✓ ${t('Jesteś zalogowany. Dalej pokażemy, jak korzystać ze strony.','You are signed in. Next: how to use the site.')}</p>`:`<div class="actions"><button class="login gd-go" data-guide-login>${icon('discord')}${t('Zaloguj','Sign in')}</button></div>`),
@@ -1559,6 +1567,17 @@ function maxReachable(s){ // dalej niż S3 tylko po wysłaniu, S5 tylko po zalog
  while(m<steps.length-1&&(!steps[m].gate||steps[m].gate()))m++;
  return accountUser?steps.length-1:m;
 }
+let guidePoll=null;
+function introPollTick(){
+ const s=guideState();
+ if(!$('#guide').open||guideStep!==2||s.verified||!s.copied){clearInterval(guidePoll);guidePoll=null;return}
+ rpc('intro_code_seen',{p_code:s.code}).then(ok=>{
+   if(!ok)return;const n=guideState();if(n.verified)return;n.verified=true;saveGuide(n);
+   clearInterval(guidePoll);guidePoll=null;if($('#guide').open&&guideStep===2)paintGuide();
+   showToast(t('Bot potwierdził Twoje przedstawienie! 🏁','The bot confirmed your intro! 🏁'));
+ }).catch(()=>{});
+}
+function startIntroPoll(){if(guidePoll)return;guidePoll=setInterval(introPollTick,4000);introPollTick()}
 function paintGuide(focusSel){
  const steps=GUIDE(), s=guideState(), reach=maxReachable(s);
  const i=Math.min(Math.max(guideStep,0),steps.length-1), cur=steps[i], last=i===steps.length-1;
@@ -1579,6 +1598,7 @@ function paintGuide(focusSel){
  </div>`;
  $('#guideClose').setAttribute('aria-label',t('Zamknij','Close'));
  if(focusSel)$('#guideContent').querySelector(focusSel)?.focus();
+ if(i===2&&s.copied&&!s.verified)startIntroPoll();
 }
 function guideGo(n){
  const steps=GUIDE().length, s=guideState();
@@ -1590,7 +1610,7 @@ function guideGo(n){
 }
 function openGuide(step){
  const s=guideState(), steps=GUIDE().length;
- guideStep=Number.isInteger(step)?step:accountUser?steps-1:s.finished&&s.sent?3:Math.min(s.max,maxReachable(s));
+ guideStep=Number.isInteger(step)?step:accountUser?steps-1:s.finished&&s.verified?3:Math.min(s.max,maxReachable(s));
  paintGuide();if(!$('#guide').open)$('#guide').showModal();
  $('#guideTitle')?.focus({preventScroll:true});
 }
@@ -1602,18 +1622,16 @@ $('#guide').addEventListener('keydown',e=>{
  else if(e.key==='ArrowLeft'&&guideStep>0)guideGo(guideStep-1);
 });
 document.addEventListener('input',e=>{
- if(e.target.id==='ibName'||e.target.id==='ibExtra'){const s=guideState();s.ib[e.target.id==='ibName'?'name':'extra']=e.target.value;s.copied=false;s.sent=false;saveGuide(s);updateIntro();
-   const c=$('[data-ib-copy]');if(c)c.textContent=t('Kopiuj wiadomość','Copy message');const sent=$('#ibSent');if(sent){sent.checked=false;sent.disabled=true;sent.closest('label').classList.add('is-off')}
-   const next=$('.gd-foot-r [data-guide-step]');if(next)next.disabled=true;}
+ if(e.target.id==='ibName'||e.target.id==='ibExtra'){const s=guideState();s.ib[e.target.id==='ibName'?'name':'extra']=e.target.value;saveGuide(s);updateIntro();
+   const c=$('[data-ib-copy]');if(c&&!s.verified)c.textContent=t('Kopiuj wiadomość','Copy message');}
 });
 document.addEventListener('change',e=>{
- if(e.target.id==='ibSent'){const s=guideState();s.sent=e.target.checked&&s.copied;saveGuide(s);paintGuide('#ibSent')}
 });
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.ib){const s=guideState(), k=b.dataset.ib, v=b.dataset.ibValue;
    if(k==='classes'||k==='focus'){const a=s.ib[k];s.ib[k]=a.includes(v)?a.filter(x=>x!==v):[...a,v]}else s.ib[k]=v;
-   s.copied=false;s.sent=false;saveGuide(s);paintGuide(`[data-ib="${k}"][data-ib-value="${v}"]`)}
+   saveGuide(s);paintGuide(`[data-ib="${k}"][data-ib-value="${v}"]`)}
  else if(b.hasAttribute('data-ib-copy'))copyIntro();
  else if(b.hasAttribute('data-guide-close'))$('#guide').close();
  else if(b.id==='guideOpen'){closeAccount();openGuide(GUIDE().length-1)}
