@@ -198,10 +198,10 @@ footer{background:var(--surface);border-top:1px solid var(--line);border-bottom:
 .fov-out{display:grid;gap:2px;justify-items:end}.fov-out span{font-size:12px;color:var(--muted)}.fov-out b{font:italic 800 44px/1 var(--font-display);color:var(--purple)}
 @media(max-width:900px){.fov{grid-template-columns:1fr 1fr}.fov-out{justify-items:start}}
 @media(max-width:620px){.slot-row{grid-template-columns:1fr}.slot-day{flex-direction:row;justify-content:space-between;align-items:center}.entry-actions{flex-direction:row;width:100%;justify-content:flex-start}}
-#guide{width:min(1120px,96vw);max-width:none;max-height:94dvh;padding:0;overflow:auto;background:var(--background);border:1px solid var(--line);border-top:3px solid var(--purple)}#guide::backdrop{background:#08070cee}
+#guide{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;overflow:auto;background:var(--background);border:0;border-top:3px solid var(--purple)}#guide::backdrop{background:#08070cee}
 #guide .close{position:absolute;right:16px;top:16px;z-index:3;width:40px;height:40px;float:none;padding:0;background:#120d16cc;border-color:#ffffff30;color:#fff}
-.gd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);min-height:min(720px,88dvh)}
-.gd-main{display:flex;flex-direction:column;padding:clamp(22px,3.6vw,46px)}
+.gd{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);min-height:calc(100dvh - 3px)}
+.gd-main{display:flex;flex-direction:column;width:100%;max-width:900px;margin:0 auto;padding:clamp(24px,4.5vw,64px) clamp(20px,4vw,56px)}
 .gd-sectors{display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:5px;margin-bottom:28px}
 .gd-sector{display:grid;gap:7px;padding:0;text-align:left;font:700 10px/1 var(--font-ui);letter-spacing:.16em;color:var(--dimmed)}
 .gd-sector i{display:block;height:7px;background:var(--line-soft);transform:skewX(-24deg);transition:background .3s,box-shadow .3s}
@@ -247,7 +247,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);border-bottom:
 .racecard.past{border-left-color:#4a4350;opacity:.8}.racecard.past .date,.racecard.past .tag{color:var(--dimmed)}
 @media(max-width:620px){.day button.past{border-left-color:var(--dimmed)}.day button.past:after{background:var(--dimmed)}.class-tile{font-size:20px;min-height:56px}}
 #guide .btn{text-decoration:none}#guide .btn.outline{color:var(--white)}#guide .btn:not(.outline){color:var(--background)}#guide .ib-copy{color:#141018}
-.gd-poster{position:sticky;top:0;align-self:start;height:calc(94dvh - 6px);max-height:100%}
+.gd-poster{position:sticky;top:0;align-self:start;height:calc(100dvh - 3px);max-height:100%}
 @media(max-width:780px){.gd-poster{position:relative;height:auto}}
 #guideOpen{width:100%;text-align:start;min-height:44px;padding:8px 10px;border-top:1px solid var(--line);font-size:14px}#guideOpen:hover{background:var(--surface-hover)}
 .gd-ic{display:grid!important;place-items:center;flex:none;width:48px;height:48px;border:1px solid #8a4f96;border-radius:8px;background:linear-gradient(145deg,#c980d840,#c980d814);color:#e3a8ef!important;box-shadow:0 0 14px #c980d826}
@@ -284,6 +284,54 @@ footer{background:var(--surface);border-top:1px solid var(--line);border-bottom:
 .ib-status{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:4px;color:var(--muted);font-size:14px}
 .ib-status.wait{border-color:var(--purple-dark);background:var(--purple-glow);color:var(--white)}.ib-status.ok{border-color:#30a46c;background:#30a46c1f;color:#a9e3c4;font-weight:600}.ib-status b{color:var(--purple)}
 .ib-spin{flex:none;width:16px;height:16px;border:2px solid #c980d855;border-top-color:var(--purple);border-radius:50%;animation:ibspin .8s linear infinite}@keyframes ibspin{to{transform:rotate(360deg)}}
+:root{--c-special:#F59E0B;--c-weekly:#2563EB;--c-championship:#DC2626;--c-training:#10B981}
+[data-cat=special]{--cat:var(--c-special)}[data-cat=weekly]{--cat:var(--c-weekly)}[data-cat=championship]{--cat:var(--c-championship)}[data-cat=training]{--cat:var(--c-training)}
+.day button[data-cat]{background:color-mix(in srgb,var(--cat) 22%,transparent);color:color-mix(in srgb,var(--cat) 55%,#fff);border-left:3px solid var(--cat)}
+.day button[data-cat]:hover{background:color-mix(in srgb,var(--cat) 35%,transparent);color:#fff}
+.day button.past[data-cat]{background:#ffffff0a;color:var(--dimmed);border-left-color:#4a4350}
+.racecard[data-cat]{border-left-color:var(--cat)}.racecard[data-cat] .date{color:var(--cat)}.tag[data-cat]{color:var(--cat)}
+.racecard.past[data-cat]{border-left-color:#4a4350}.racecard.past[data-cat] .date,.racecard.past .tag[data-cat]{color:var(--dimmed)}
+.chips button[data-cat][aria-pressed=true]{background:color-mix(in srgb,var(--cat) 20%,transparent);color:color-mix(in srgb,var(--cat) 60%,#fff);border-color:var(--cat)}
+.chips button[data-cat=all]:before{display:none}.chips button[data-cat]:before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:2px;background:var(--cat)}
+@media(max-width:620px){.day button[data-cat]{border-left-color:var(--cat)}.day button[data-cat]:after{background:var(--cat)}.day button.past[data-cat]:after{background:var(--dimmed)}}
+.pace-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+.pace-field{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-left:3px solid var(--purple);border-radius:4px;background:#17131b}
+.pace-field[data-class=hypercar]{border-left-color:var(--hy)}.pace-field[data-class=lmp2]{border-left-color:var(--lmp2)}.pace-field[data-class=lmgt3]{border-left-color:var(--gt3)}
+.pace-field span{font:700 10.5px/1.3 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;color:#d8c8dc}
+.pace-field input{font:600 20px/1 ui-monospace,Consolas,monospace;letter-spacing:.04em;color:var(--white);background:var(--surface);border:1px solid var(--line);border-radius:3px;height:44px;padding:0 12px}
+.pace-field input:focus{outline:none;border-color:var(--purple)}.pace-field input[aria-invalid=true]{border-color:#e5484d}.pace-field small{color:var(--dimmed);font-size:11.5px}
+#lineupDlg{width:min(860px,96vw);max-height:94dvh;padding:0;overflow:auto;background:#141018}#lineupDlg::backdrop{background:#08070ce8}
+#lineupDlg .close{position:absolute;right:16px;top:18px;width:40px;height:40px;float:none;background:var(--surface-alt)}#lineupTitle{font:italic 800 clamp(28px,4.5vw,42px)/1 var(--font-display);text-transform:uppercase;margin:8px 0 0}
+.lu-form{display:grid;gap:16px}.lu-form select{font:inherit;color:var(--white);background:var(--surface-alt);border:1px solid var(--line);border-radius:3px;height:44px;padding:0 10px}.lu-form select:disabled{opacity:.5}
+.lu-events{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 22px}
+.lu-ev{display:grid;gap:2px;text-align:left;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--cat,var(--purple));border-radius:3px;background:var(--surface)}.lu-ev b{font-size:14px}.lu-ev span{font-size:12px;color:var(--muted)}
+.lu-ev[aria-pressed=true]{background:color-mix(in srgb,var(--cat,var(--purple)) 16%,var(--surface));border-color:var(--cat,var(--purple))}
+.lu-toolbar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:18px 0;border-top:1px solid var(--line)}.lu-toolbar h2{font:italic 800 clamp(28px,3.4vw,44px)/1 var(--font-display);margin:0 0 6px}.lu-toolbar .meta{margin:0}
+.lu-actions{display:flex;gap:10px;flex-wrap:wrap}.lu-actions .btn[disabled]{opacity:.45;cursor:not-allowed}
+.lu-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:start}.lu-h{font:700 12px var(--font-ui);letter-spacing:.14em;text-transform:uppercase;color:#d8c8dc;margin:0 0 12px}
+.lu-signups,.lu-cards{display:grid;gap:10px}
+.lu-signup{padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}.lu-signup-h{display:flex;align-items:center;gap:10px}.lu-signup-h>div{flex:1;display:grid}.lu-warn{color:#f59e0b;font-size:11.5px}
+.lu-count{display:grid;place-items:center;min-width:26px;height:26px;border-radius:13px;background:var(--surface-alt);border:1px solid var(--line);font-size:12px;font-weight:700}
+.lu-face{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;object-fit:cover;background:#2a1e30;color:var(--purple);font:italic 800 15px var(--font-display);border:1px solid var(--purple-dark)}
+.lu-paces{margin-top:8px}.lu-avail{font-size:12.5px;color:var(--muted);margin-top:4px}.lu-avail b{color:#cdc7d0;font-weight:600}.lu-notes{margin:6px 0 0;font-size:13px;color:#cdc7d0;font-style:italic}
+.lu-card{padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--purple);border-radius:4px;background:var(--surface)}
+.lu-card[data-class=hypercar]{border-left-color:var(--hy)}.lu-card[data-class=lmp2]{border-left-color:var(--lmp2)}.lu-card[data-class=lmgt3]{border-left-color:var(--gt3)}.lu-card.mine{box-shadow:0 0 0 1px var(--purple-dark),0 10px 24px #0006}
+.lu-card-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.lu-card-h b{font:italic 800 24px/1 var(--font-display);text-transform:uppercase;margin-right:10px}
+.lu-card-a{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.danger-link{color:#ff9aa4}
+.lu-status{display:inline-block;padding:2px 8px;border-radius:2px;font:700 10px/1.6 var(--font-ui);letter-spacing:.1em;text-transform:uppercase;vertical-align:middle}
+.lu-status.draft{background:#ffffff12;color:var(--muted)}.lu-status.dirty{background:#f59e0b26;color:#fcd38a}.lu-status.pub{background:#30a46c26;color:#a9e3c4}
+.lu-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0;font-size:13.5px;color:#cdc7d0}.lu-meta .class-chip{margin:0}
+.lu-drivers{list-style:none;margin:0;padding:0;display:grid;gap:6px}.lu-drivers li{display:flex;align-items:center;gap:10px;font-size:14px}.lu-drivers li span:not(.resp):not(.lu-face){flex:1}.lu-drivers li.me span:not(.resp):not(.lu-face){font-weight:700;color:var(--purple)}
+.resp{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:800}.resp.ok{background:#30a46c33;color:#7ee2a8}.resp.no{background:#e5484d33;color:#ff9aa4}.resp.wait{background:#ffffff12;color:var(--muted)}
+.resp-big{font-weight:700;font-size:13px}.resp-big.ok{color:#7ee2a8}.resp-big.no{color:#ff9aa4}
+.lu-pick{display:grid;gap:6px;max-height:340px;overflow:auto;padding-right:4px}
+.lu-pick-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:#17131b;text-align:left}
+.lu-pick-row:hover{border-color:#5a4d60}.lu-pick-row[aria-pressed=true]{border-color:var(--purple);background:var(--purple-glow)}.lu-pick-row:disabled{opacity:.45;cursor:not-allowed}
+.lu-pick-name{flex:1;display:grid}.lu-pick-name small{color:var(--muted);font-size:12px}.lu-pace{font:600 13px ui-monospace,Consolas,monospace;color:#cdc7d0}
+.lu-pick-row i{display:grid;place-items:center;width:20px;height:20px;border:1px solid var(--line);border-radius:3px;font-style:normal;font-size:12px;color:transparent}.lu-pick-row[aria-pressed=true] i{background:var(--purple);border-color:var(--purple);color:var(--background)}
+.lu-event{margin:14px 0}.lu-event h3{font:italic 800 28px/1 var(--font-display);margin:6px 0 4px}.lu-event .lu-card{margin-top:12px}
+.lu-all{margin-top:14px}.lu-all summary{cursor:pointer;font-weight:600;color:var(--purple)}.lu-all .lu-cards{margin-top:10px}
+@media(max-width:900px){.lu-layout{grid-template-columns:1fr}}
 #guide progress{width:100%;height:5px;accent-color:var(--purple);margin:20px 0 10px}#verification{margin:16px auto 0}#verification h2{font-size:28px}#verification .actions{margin-top:12px}</style><link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEpElEQVR42u1aXYhVVRT+1rk3o5EGlcSXMiEbyocY0IEZxCCICAIV9M2oh14sFGOgQnwYIcgIneZhIOhBop+3XooeAjFBJFIf7KmCfqRCQTBJmaFx5p7z+bK2LLb33jk/+9wz0v7gcOacOftnrf2tv70vEBERERERERERERHxf4TU2TnJVoOyUUSy5kYnpenVJSnLLYLUNbCIkOQ4gCEAbED+30XkL51PoozgILTe0vvLbBZzJE+R3NWPlRJY+EREMpJbAPwAYDWADEDSAAPsmNMA3lYm1sMEZ28k2yQv6Cp0GmRApuMv6fP7tTpmQ/2PVoDwviKWSKYkn/GVkIQSXkRSknsB7AfQAdACVlSoTwC8FdwHGLvfDOAigOGQyg1FUJX1CoDNIrLgIlUSMNafBLBGnZ44h1PDVYUF6wA8bt+1q3papf4HAHbou3bNq5mpIpISDH5IF6m6CRjqjwH4yqx8nRngek/BeUOsM4EbAEZE5B9nAiF8wLB2ntZdWwDYCOAJAK8A2FNACal+cwbA8wCk0TohUOSZIHleQ126TCh0IfklPwzKfVb43DUx9T1DAM4C2NqHCamG5NMAXtC29/fqq9If0PsIyVua8GTeyqf67hrJTaYwqrf81HS4lfOSLu3t1SaZdGMZybbeT/TIPt3zrtrSYDvpQVSansISHf9pkrdN6ktTAxyzygqaCbpQaJ43ABgHMApgkwmN/WL6YwAe0ed5AJc1lU4ALAH4UTPMSyLSsam353/OAxgzeUILwDcAdmpfWdAq0GqU5G6SX5K8XmNR8zPJKVXyXVs2ZnBcv1vQ+2WS65UhSV2V3zjJ77s4niVTiva7FpS6HW3X6dLOt+urJF81JuCc4VH9/6L2OVaL3RvhXzN25yaeFShR+z13Q2rsmiRnvWjwrskHXu9n95VpT3LS23QoWp9TlTelE7chq4giThpHPKXvPql75Z81dE0LCu+E/Jfkc6bvNw2T8rJoUe+fah8zJP8g+XCvsFnJ26uWHyX5d870s9cWVccJT3KVofChEkpwTJgmeYzkRPBkx8T5hOR3Fba7XJv91nY90zpYgQlH/H5D2/17ntaLwLX5sJdzMuMcKDiO9UPvBHV+xu73BRD+827ZXA8lzHirO3glmETjKZI3exQbeWl/juTqfsIbc3NKmG2MCS57IjlE8qeSTi81GdnGvM7JZm6NKcGsQtk9/kwVMGc8c6vMoWZFJewu7BiN8G+UtPvMtNlZdhU8JXxb0ifcLjQHQ71tJOdVkKJ27yZ5uKozUjNM1H+cMguSFTDBRbMf0M4z2BqSv5a0e7fyHy/n8Us44yGSnxVMwfMrwdDtC9MoK3A54U8bJxpqzzExfx81wttzv17zcknVTT21vtcfGeEnK9bsvymDgtfgnk/YroouimskR61SxRxwjAP4WndPEnO8lffQ4SqAvSLyi79TFLooM7tBE3o+sAPAk8vsJqcAHgTwJ4AX9ZxQxDvgaBmBmHPLzH03LyKL7sSl5r3Be37yQnJtnzm79xmAVQDmROS/uiY2yK3xpGrKKyEPNwbyI6QAhzNNzjMiIiIiIiIiIiIiYmXgDtu939Y2aKLcAAAAAElFTkSuQmCC"><link rel="apple-touch-icon" href="data:image/png;base64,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"></head><body>
 
 <!-- LOGO: wspólny kontur znaku. Warianty kolorystyczne dziedziczą kolor miejsca użycia. -->
@@ -310,11 +358,11 @@ footer{background:var(--surface);border-top:1px solid var(--line);border-bottom:
 
 <a class="identity" href="#home" aria-label="RWIN"><svg aria-hidden="true"><use href="#rwin-mark"/></svg><b>RWIN</b></a>
 
-<nav id="nav"><a href="#home"></a><a href="#calendar"></a><a href="#entries" hidden></a><a href="#strategy" hidden></a><div class="aboutgroup"><a href="#about"></a><button id="subToggle" aria-controls="submenu" aria-expanded="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><div id="submenu" class="sub" hidden><a href="#drivers"></a></div></div></nav>
+<nav id="nav"><a href="#home"></a><a href="#calendar"></a><a href="#entries" hidden></a><a href="#strategy" hidden></a><a href="#lineups" hidden></a><div class="aboutgroup"><a href="#about"></a><button id="subToggle" aria-controls="submenu" aria-expanded="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><div id="submenu" class="sub" hidden><a href="#drivers"></a></div></div></nav>
 
-<div id="account"><button class="login" id="login"><svg aria-hidden="true"><use href="#discord"/></svg><span></span></button><div id="accountPanel" hidden><strong id="accountName"></strong><button id="guideOpen" type="button"></button><button id="logout" type="button"></button></div></div><button id="hamb" aria-controls="nav" aria-expanded="false">☰</button></div></header>
+<div id="account"><button class="login" id="login"><svg aria-hidden="true"><use href="#discord"/></svg><span></span></button><div id="accountPanel" hidden><strong id="accountName"></strong><button id="logout" type="button"></button></div></div><button id="hamb" aria-controls="nav" aria-expanded="false">☰</button></div></header>
 
-<section id="verification" class="wrap panel" aria-live="polite" hidden></section><p class="wrap note" id="feedNotice" role="status" hidden></p><main id="main" class="wrap" tabindex="-1"><section class="mast"><div><div class="kicker">Le Mans Ultimate</div><h1><em>RWIN</em> Racing</h1></div><div><p>RWIN Racing (RWIN Endurance Racing Team) to międzynarodowy zespół simracingowy założony w Polsce. Razem ścigamy się w wyścigach długodystansowych w Le Mans Ultimate.</p></div></section></main><footer><div class="wrap foot"><a class="identity" href="#home"><svg aria-hidden="true"><use href="#rwin-mark"/></svg>RWIN RACING</a><div class="socials">
+<section id="verification" class="wrap panel" aria-live="polite" hidden></section><p class="wrap note" id="feedNotice" role="status" hidden></p><main id="main" class="wrap" tabindex="-1"><section class="mast"><div><div class="kicker">Le Mans Ultimate</div><h1><em>RWIN</em> Endurance Racing Team</h1></div><div><p>RWIN Endurance Racing Team (RWIN Racing) to międzynarodowy zespół simracingowy założony w Polsce. Razem ścigamy się w wyścigach długodystansowych w Le Mans Ultimate.</p></div></section></main><footer><div class="wrap foot"><a class="identity" href="#home"><svg aria-hidden="true"><use href="#rwin-mark"/></svg>RWIN ENDURANCE RACING TEAM</a><div class="socials">
 
 <a href="https://www.youtube.com/@RWINRACING"><svg class="icon" aria-hidden="true"><use href="#youtube"/></svg>YouTube</a>
 
@@ -324,7 +372,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);border-bottom:
 
 </div></div></footer>
 
-<dialog id="guide" aria-labelledby="guideTitle"><button id="guideClose" class="close" type="button">×</button><div id="guideContent"></div></dialog><dialog id="profile" aria-labelledby="profileName"><button class="close" type="button">×</button><div id="profileBody"></div></dialog><dialog id="signup" aria-labelledby="signupTitle"><button class="close" type="button">×</button><div id="signupBody"></div></dialog><dialog id="detail" aria-labelledby="dialogTitle"><button class="close" autofocus>×</button><div id="detailBody"></div></dialog><div id="toast" class="toast" role="status" hidden></div>
+<dialog id="guide" aria-labelledby="guideTitle"><button id="guideClose" class="close" type="button">×</button><div id="guideContent"></div></dialog><dialog id="profile" aria-labelledby="profileName"><button class="close" type="button">×</button><div id="profileBody"></div></dialog><dialog id="signup" aria-labelledby="signupTitle"><button class="close" type="button">×</button><div id="signupBody"></div></dialog><dialog id="lineupDlg" aria-labelledby="lineupTitle"><button class="close" type="button">×</button><div id="lineupBody"></div></dialog><dialog id="detail" aria-labelledby="dialogTitle"><button class="close" autofocus>×</button><div id="detailBody"></div></dialog><div id="toast" class="toast" role="status" hidden></div>
 
 <script>
 
@@ -456,27 +504,27 @@ const STORY = {
 
 pl:[
 
-'RWIN Racing to międzynarodowy zespół simracingowy założony w Polsce, którego historia rozpoczęła się na początku stycznia 2026 roku. Wszystko zaczęło się od dwóch przyjaciół, którzy założyli serwer Discord z prostym zamiarem — wspólnie się ścigać, rozwijać swoje umiejętności i czerpać przyjemność z simracingu.',
+'RWIN Endurance Racing Team to międzynarodowy zespół simracingowy założony w Polsce, którego historia rozpoczęła się na początku stycznia 2026 roku. Wszystko zaczęło się od dwóch przyjaciół, którzy założyli serwer Discord z prostym zamiarem — wspólnie się ścigać, rozwijać swoje umiejętności i czerpać przyjemność z simracingu.',
 
 'Początkowo nie planowaliśmy tworzenia zespołu simracingowego. Z czasem jednak wspólna pasja do wyścigów zaczęła przeradzać się w coś znacznie większego.',
 
-'Na początku września 2026 roku narodziła się oficjalna nazwa RWIN Racing oraz powstało nasze logo. W ciągu zaledwie miesiąca zespół znacząco się rozrósł, a my zdobyliśmy cenne doświadczenie w jego organizacji, prowadzeniu i przygotowywaniu wspólnych startów.',
+'Na początku września 2026 roku narodziła się oficjalna nazwa RWIN Endurance Racing Team oraz powstało nasze logo. W ciągu zaledwie miesiąca zespół znacząco się rozrósł, a my zdobyliśmy cenne doświadczenie w jego organizacji, prowadzeniu i przygotowywaniu wspólnych startów.',
 
-'Dziś RWIN Racing to przede wszystkim ludzie, których łączy pasja do motorsportu, rywalizacji i ciągłego rozwoju.',
+'Dziś RWIN Endurance Racing Team to przede wszystkim ludzie, których łączy pasja do motorsportu, rywalizacji i ciągłego rozwoju.',
 
-'A to dopiero początek. Historia RWIN Racing pisze się właśnie na Waszych oczach!'
+'A to dopiero początek. Historia RWIN Endurance Racing Team pisze się właśnie na Waszych oczach!'
 
 ], en:[
 
-'RWIN Racing is an international sim racing team founded in Poland. Our story began in early January 2026, when two friends set up a Discord server with a simple idea in mind — to race together, improve their skills and enjoy sim racing.',
+'RWIN Endurance Racing Team is an international sim racing team founded in Poland. Our story began in early January 2026, when two friends set up a Discord server with a simple idea in mind — to race together, improve their skills and enjoy sim racing.',
 
 'We had no plans to form a team at first. Over time, though, our shared love of racing grew into something much bigger.',
 
-'In early September 2026, we officially became RWIN Racing and created our logo. In just one month, the team grew considerably, and we gained valuable experience organising the team, running it and preparing for races together.',
+'In early September 2026, we officially became RWIN Endurance Racing Team and created our logo. In just one month, the team grew considerably, and we gained valuable experience organising the team, running it and preparing for races together.',
 
-'Today, RWIN Racing is first and foremost about the people who share a passion for motorsport, competition and getting better together.',
+'Today, RWIN Endurance Racing Team is first and foremost about the people who share a passion for motorsport, competition and getting better together.',
 
-'And this is only the beginning. The story of RWIN Racing is unfolding right before your eyes!'
+'And this is only the beginning. The story of RWIN Endurance Racing Team is unfolding right before your eyes!'
 
 ]};
 
@@ -522,7 +570,7 @@ function sessionTime(iso){
 
 }
 
-const navLabels=()=>({home:t('Strona główna','Home'),calendar:t('Kalendarz','Calendar'),entries:t('Moje zapisy','My entries'),strategy:t('Strategia','Strategy'),about:'About us',drivers:t('Kierowcy','Drivers')});
+const navLabels=()=>({home:t('Strona główna','Home'),calendar:t('Kalendarz','Calendar'),entries:t('Moje zapisy','My entries'),strategy:t('Strategia','Strategy'),lineups:t('Lineupy','Line-ups'),about:'About us',drivers:t('Kierowcy','Drivers')});
 
 const categories=()=>({all:t('Wszystkie','All'),special:'Special Events',weekly:'Weekly Races',championship:'Championship',training:t('Treningi','Practice')});
 
@@ -535,7 +583,7 @@ const classChips=ids=>ids.map(c=>`<span class="class-chip" data-class="${escapeH
 // Zapisy zamknięte: po terminie signupCloses albo po ostatnim dniu eventu
 const signupsClosed=e=>e.end<today()||(!!e.signupCloses&&Date.now()>=Date.parse(e.signupCloses));
 
-const closesText=e=>e.signupCloses?new Intl.DateTimeFormat(locale(),{timeZone:zone,weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(e.signupCloses)):t('do końca eventu','until the event ends');
+const closesText=e=>e.signupCloses?new Intl.DateTimeFormat(locale(),{timeZone:zone,weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(e.signupCloses)):t('końca eventu','the event ends');
 
 let month=today().slice(0,7), filter='all', activeEvent=null, toastTimer;
 
@@ -575,9 +623,9 @@ function card(e,session){
 
  const days=start.slice(-2)+(sameMonth&&!session&&start!==e.end?'–'+e.end.slice(-2):'');
 
- return `<article class="racecard${e.end<today()?' past':''}"><div class="date">${days}<small>${fmt(start,{month:'short',year:'numeric'}).toUpperCase()}</small></div>
+ return `<article class="racecard${e.end<today()?' past':''}" data-cat="${escapeHTML(e.category)}"><div class="date">${days}<small>${fmt(start,{month:'short',year:'numeric'}).toUpperCase()}</small></div>
 
- <div class="raceinfo"><span class="tag">${categories()[e.category]}</span><h3>${label(e.name)}</h3><div class="meta">${label(eventTrack(e).name)} · ${escapeHTML(e.duration)}${classList(e).length?' · '+escapeHTML(classList(e).join(' / ')):''}</div>
+ <div class="raceinfo"><span class="tag" data-cat="${escapeHTML(e.category)}">${categories()[e.category]}</span><h3>${label(e.name)}</h3><div class="meta">${label(eventTrack(e).name)} · ${escapeHTML(e.duration)}${classList(e).length?' · '+escapeHTML(classList(e).join(' / ')):''}</div>
 
  <div class="note">${!sameMonth?range(e)+' · ':''}${session?sessionTime(session):times(e).length?t('Pierwsza sesja','First session')+' · '+full(dateKey(new Date(times(e)[0])))+' · '+sessionTime(times(e)[0]):t('Godziny sesji do potwierdzenia','Session times to be confirmed')}</div></div>
 
@@ -682,7 +730,7 @@ function calendar(){
 
    const key=month+'-'+String(day).padStart(2,'0');
 
-   const marks=shown.filter(e=>e.start<=key&&e.end>=key).map(e=>`<button ${key<today()?'class="past" ':''}data-event="${escapeHTML(e.id)}" aria-label="${label(e.name)} · ${full(key)}">${label(e.name)}</button>`).join('');
+   const marks=shown.filter(e=>e.start<=key&&e.end>=key).map(e=>`<button ${key<today()?'class="past" ':''}data-cat="${escapeHTML(e.category)}" data-event="${escapeHTML(e.id)}" aria-label="${label(e.name)} · ${full(key)}">${label(e.name)}</button>`).join('');
 
    cells+=`<div class="day ${key===today()?'today':key<today()?'past':''}"><span class="num" ${key===today()?'aria-current="date"':''}>${day}</span>${marks}</div>`;
 
@@ -694,7 +742,7 @@ function calendar(){
 
  <div class="tools"><h2>${fmt(month+'-01',{month:'long',year:'numeric'})}</h2><button data-month="-1" aria-label="${t('Poprzedni miesiąc','Previous month')}">←</button><button data-month="0">${t('Dzisiaj','Today')}</button><button data-month="1" aria-label="${t('Następny miesiąc','Next month')}">→</button></div>
 
- <div class="chips">${Object.entries(categories()).map(([k,v])=>`<button aria-pressed="${filter===k}" data-filter="${k}">${v}</button>`).join('')}</div>
+ <div class="chips">${Object.entries(categories()).map(([k,v])=>`<button aria-pressed="${filter===k}" data-filter="${k}" data-cat="${k}">${v}</button>`).join('')}</div>
 
  <div class="grid">${weekdays+cells}</div><h2 class="calList">${t('Wyścigi w tym miesiącu','This month’s races')}</h2>
 
@@ -753,7 +801,7 @@ function rosterPage(){
 
  const hint=t('Szukaj kierowcy…','Search drivers…');
 
- return `<section class="page"><div class="kicker">RWIN Racing</div><div class="roster-heading"><h1>TEAM ROSTER.</h1>
+ return `<section class="page"><div class="kicker">RWIN Endurance Racing Team</div><div class="roster-heading"><h1>TEAM ROSTER.</h1>
 
  <div class="searchbox">${icon('search')}<input type="search" id="driverSearch" aria-label="${hint}" placeholder="${hint}" value="${escapeHTML(rosterQuery)}"><button id="clearSearch" aria-label="${t('Wyczyść wyszukiwanie','Clear search')}" ${rosterQuery?'':'hidden'}>×</button></div></div>
 
@@ -778,6 +826,8 @@ document.addEventListener('click',e=>{
 });
 
 function secondary(p){
+ if(p==='lineups') return lineupsPage();
+
  if(p==='strategy') return strategyPage();
 
  if(p==='entries') return entriesPage();
@@ -813,7 +863,7 @@ function secondary(p){
 
  }
 
- return `<section class="page"><div class="kicker">RWIN Racing</div><h1>${title}</h1>${content}</section>`;
+ return `<section class="page"><div class="kicker">RWIN Endurance Racing Team</div><h1>${title}</h1>${content}</section>`;
 
 }
 
@@ -845,9 +895,9 @@ function showDetails(id){
 
  const list=items=>`<ul>${items.map(item=>`<li>${escapeHTML(item)}</li>`).join('')}</ul>`;
 
- $('#detailBody').innerHTML=`<div class="race-head"><small>RWIN Racing / ${t('Szczegóły wydarzenia','Event details')}</small><h2 id="dialogTitle">${label(e.name)}</h2></div>
+ $('#detailBody').innerHTML=`<div class="race-head"><small>RWIN Endurance Racing Team / ${t('Szczegóły wydarzenia','Event details')}</small><h2 id="dialogTitle">${label(e.name)}</h2></div>
 
- <div class="race-content"><span class="tag">${categories()[e.category]}</span><div class="race-layout">
+ <div class="race-content"><span class="tag" data-cat="${escapeHTML(e.category)}">${categories()[e.category]}</span><div class="race-layout">
 
  <figure class="race-box race-map"><h3>01 / ${t('Mapa toru','Circuit map')}</h3><div class="race-map-frame"><span>${t('Mapa toru wkrótce','Circuit map coming soon')}</span></div><figcaption>${label(track.name)}${track.dlc?' · DLC':''}</figcaption></figure>
 
@@ -895,7 +945,7 @@ function render(){
 
  for(const a of document.querySelectorAll('nav a')){
 
-   const key=a.hash.slice(1);a.hidden=protectedPage(key)&&!isDriver();a.textContent=names[key];if(p===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+   const key=a.hash.slice(1);a.hidden=key==='lineups'?!isManager():protectedPage(key)&&!isDriver();a.textContent=names[key];if(p===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
 
  }
 
@@ -931,7 +981,7 @@ document.addEventListener('click',event=>{
 
  }else if(b.dataset.filter){filter=b.dataset.filter;render();document.querySelector(`[data-filter="${filter}"]`).focus()}
 
- else if(b.dataset.event)showDetails(b.dataset.event);
+ else if(b.dataset.event&&!b.closest('#lineupDlg'))showDetails(b.dataset.event);
 
  else if(b.hasAttribute('data-login'))loginOrGuide();
 
@@ -963,9 +1013,11 @@ $('#profile .close').onclick=()=>$('#profile').close();
 
 $('#signup .close').onclick=()=>$('#signup').close();
 
+$('#lineupDlg .close').onclick=()=>{lineupEdit=null;$('#lineupDlg').close()};
+
 $('#profile').addEventListener('close',()=>activeDriver=null);
 
-window.addEventListener('hashchange',()=>{if($('#signup').open)$('#signup').close();if($('#detail').open)$('#detail').close();if($('#profile').open)$('#profile').close();setNav(false);render();$('#main').focus({preventScroll:true});window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{if($('#signup').open)$('#signup').close();if($('#lineupDlg').open){lineupEdit=null;$('#lineupDlg').close()}if($('#detail').open)$('#detail').close();if($('#profile').open)$('#profile').close();setNav(false);render();$('#main').focus({preventScroll:true});window.scrollTo(0,0)});
 
 let previousDay=today();
 
@@ -1055,7 +1107,6 @@ function paintAccount() {
   button.setAttribute('aria-controls','accountPanel');
   $('#accountName').textContent = name;
   $('#logout').textContent = t('Wyloguj','Sign out');
-  $('#guideOpen').textContent = t('Jak korzystać ze strony','How to use the site');
   const initial = Array.from(name.trim())[0]?.toLocaleUpperCase() || '?';
   button.textContent = initial;
   if (photo) {
@@ -1074,6 +1125,8 @@ let privateRows=[], privateKind='', privateState='loading', itemTicket=0;
 const protectedPage=p=>p==='entries'||p==='strategy';
 const allowed=()=>!!accountUser && (access==='driver'||access==='member') && Date.now()<leaseUntil;
 const isDriver=()=>allowed()&&access==='driver';
+let managerFlag=false;
+const isManager=()=>allowed()&&managerFlag;
 const gateLabels={
  checking:['Sprawdzamy konto','Checking your account'],
  awaiting_intro:['Czekamy na Twoje przedstawienie','Waiting for your introduction'],
@@ -1114,7 +1167,7 @@ function statusPanel(){
 }
 function protectState(){
  clearTimeout(leaseTimer);leaseUntil=0;access=accountUser?'checking':'guest';
- privateRows=[];privateKind='';privateState='loading';itemTicket++;closeAccount();mySignups=null;mySignupsState='idle';signupDraft=null;if($('#signup').open)$('#signup').close();
+ privateRows=[];privateKind='';privateState='loading';itemTicket++;closeAccount();mySignups=null;mySignupsState='idle';signupDraft=null;managerFlag=false;lineupData=null;lineupState='idle';lineupEdit=null;myLineups=null;myLineupsState='idle';if($('#lineupDlg').open)$('#lineupDlg').close();if($('#signup').open)$('#signup').close();
 }
 function applyUser(user){
  if((accountUser?.id||null)===(user?.id||null)){accountUser=user;paintAccount();return}
@@ -1122,8 +1175,6 @@ function applyUser(user){
  if(user&&user.id!==deniedUser)deniedUser='';
  protectState();render();
  if(user)setTimeout(checkAccess,0);
- let after=null;try{after=localStorage.getItem(GUIDE_AFTER);localStorage.removeItem(GUIDE_AFTER)}catch{}
- if(user&&after)setTimeout(()=>openGuide(GUIDE().length-1),400);
 }
 async function checkAccess(){
  if(!accountUser||gateJob)return;
@@ -1143,10 +1194,11 @@ async function checkAccess(){
  const next=(k==='driver'||k==='member')&&!(nextExpiry>Date.now())?'unavailable':k;
  const changed=access!==next;
  if(changed)protectState();
+ const mgrChanged=managerFlag!==!!result.manager;managerFlag=!!result.manager;
  access=next;leaseUntil=nextExpiry;
  clearTimeout(leaseTimer);
  if(allowed())leaseTimer=setTimeout(()=>{protectState();access='unavailable';render();checkAccess()},Math.max(0,leaseUntil-Date.now()));
- if(changed)render();else statusPanel();
+ if(changed||mgrChanged)render();else statusPanel();
  }catch(error){
  if(g===generation){protectState();access=error?.message?.includes('RWIN_CONFIGURATION_OR_IDENTITY')?'setup_error':'backend_error';render()}
  }finally{if(gateJob===job)gateJob=null}
@@ -1272,6 +1324,192 @@ async function initializeAuth() {
 }
 let mySignups=null, mySignupsState='idle';
 
+// ===== Wersja 11: tempo w zapisie, panel lineupów (menedżerowie), lineupy w Moich zapisach =====
+const PACE_RE=/^\d{1,2}:[0-5]\d\.\d{3}$/;
+function formatPace(v){ // pozwala wpisywać same cyfry: 152000 → 01:52.000
+ const d=String(v).replace(/\D/g,'').slice(0,7);
+ if(d.length<=2)return d;
+ if(d.length<=4)return d.slice(0,d.length-2)+':'+d.slice(-2);
+ const ms=d.slice(-3), rest=d.slice(0,-3), ss=rest.slice(-2), mm=rest.slice(0,-2);
+ return (mm?mm.padStart(2,'0')+':':'')+ss+'.'+ms;
+}
+function paceFields(d){
+ const list=['hypercar','lmp2','lmgt3'].filter(c=>d.classes.has(c));
+ if(!list.length)return '';
+ return `<div class="pace-grid">${list.map(c=>{const v=d.paces[c]||'', bad=v&&!PACE_RE.test(v);
+   return `<label class="pace-field" data-class="${c}"><span>${t('Tempo wyścigowe','Race pace')} · ${CLASS_NAMES[c]}</span>
+   <input inputmode="numeric" autocomplete="off" maxlength="9" placeholder="01:52.000" data-pace="${c}" value="${escapeHTML(v)}" aria-invalid="${bad}"><small>${t('Format: minuty:sekundy.tysięczne','Format: minutes:seconds.thousandths')}</small></label>`}).join('')}</div>`;
+}
+
+// ---------- Panel lineupów ----------
+const CARS={
+ hypercar:['Alpine A424','Aston Martin Valkyrie AMR-LMH','BMW M Hybrid V8','Cadillac V-Series.R','Ferrari 499P','Genesis GMR-001','Glickenhaus SCG 007','Isotta Fraschini Tipo 6','Lamborghini SC63','Peugeot 9X8','Peugeot 9X8 (2024)','Porsche 963','Toyota GR010-Hybrid','Toyota TR010 Hybrid (2026)','Vanwall Vandervell 680'],
+ lmp2:['ORECA 07'],
+ lmgt3:['Aston Martin Vantage AMR LMGT3 (Evo)','BMW M4 LMGT3 (Evo)','Chevrolet Corvette Z06 LMGT3.R','Ferrari 296 LMGT3','Ford Mustang LMGT3','Lamborghini Huracán LMGT3 Evo2','Lexus RC F LMGT3','McLaren 720S LMGT3 Evo','Mercedes-AMG LMGT3 (Evo)','Porsche 911 LMGT3 R (992)']
+};
+let lineupEvent=null, lineupData=null, lineupState='idle', lineupEdit=null, lineupPoll=null, lineupShowPast=false;
+const lineupErrors=()=>({NOT_MANAGER:t('Nie masz dostępu do panelu lineupów.','You do not have access to the line-up panel.'),
+ DRIVER_BUSY:t('Ten kierowca jest już w innym lineupie na tę samą godzinę startu.','This driver is already in another line-up at the same start time.'),
+ LINEUP_CONFLICT:t('Ktoś inny właśnie zmienił ten lineup. Odświeżyłem dane, sprawdź i zapisz ponownie.','Someone else just changed this line-up. Data refreshed, check and save again.'),
+ INVALID_LINEUP:t('Uzupełnij nazwę, klasę, auto, godzinę startu i wybierz kierowców.','Fill in name, class, car, start time and pick drivers.'),
+ EVENT_NOT_FOUND:t('Tego eventu nie ma już w kalendarzu.','This event is no longer in the calendar.')});
+const startLabel=iso=>iso?new Intl.DateTimeFormat(locale(),{timeZone:zone,weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(iso)):t('Bez godziny','No start time');
+const respIcon=r=>r==='accepted'?'<span class="resp ok" title="'+t('Zaakceptował','Accepted')+'">✓</span>':r==='declined'?'<span class="resp no" title="'+t('Odrzucił','Declined')+'">✕</span>':'<span class="resp wait" title="'+t('Czeka na odpowiedź','Waiting')+'">…</span>';
+const faceHTML=(p,cls='lu-face')=>p.avatar?`<img class="${cls}" src="${escapeHTML(p.avatar)}" alt="" loading="lazy">`:`<span class="${cls}">${escapeHTML(Array.from(String(p.name||'?').trim())[0]?.toLocaleUpperCase()||'?')}</span>`;
+function availableAt(s,session){
+ if(!session)return true;
+ if(s.slots?.length)return s.slots.includes(session);
+ if(s.days?.length)return s.days.includes(dateKey(new Date(session)));
+ return true;
+}
+async function loadLineupData(silent){
+ if(!isManager()||!lineupEvent)return;
+ const ev=lineupEvent, owner=generation;
+ if(!silent){lineupState='loading';if(page()==='lineups')$('#main').innerHTML=lineupsPage()}
+ try{const d=await rpc('mgr_event',{p_event:ev});if(owner!==generation||ev!==lineupEvent)return;lineupData=d;lineupState='ready'}
+ catch(e){if(owner!==generation)return;lineupState='error';lineupData=null;if(e?.message==='NOT_MANAGER')checkAccess()}
+ if(page()==='lineups'&&!lineupEdit)$('#main').innerHTML=lineupsPage();
+}
+function lineupsPage(){
+ const head=`<section class="page lineups-page"><div class="kicker">RWIN Endurance Racing Team</div><h1>${navLabels().lineups}</h1>`;
+ if(!isManager())return head+`<p class="panel">${t('Panel lineupów jest dostępny tylko dla administracji RWIN.','The line-up panel is available to RWIN staff only.')}</p></section>`;
+ const evs=[...EVENTS].filter(e=>lineupShowPast||e.end>=today()).sort((a,b)=>a.start.localeCompare(b.start));
+ if(!lineupEvent||!EVENTS.some(e=>e.id===lineupEvent))lineupEvent=evs[0]?.id||null;
+ const picker=`<div class="lu-events">${evs.map(e=>`<button class="lu-ev" data-cat="${escapeHTML(e.category)}" data-lu-event="${escapeHTML(e.id)}" aria-pressed="${e.id===lineupEvent}"><b>${label(e.name)}</b><span>${range(e)}</span></button>`).join('')||`<p class="note">${t('Brak nadchodzących eventów.','No upcoming events.')}</p>`}
+ <button class="smalllink" data-lu-past>${lineupShowPast?t('Ukryj minione','Hide past'):t('Pokaż minione','Show past')}</button></div>`;
+ if(!lineupEvent)return head+picker+'</section>';
+ if(lineupState==='idle'||lineupData?.event!==lineupEvent&&lineupState!=='loading'&&lineupState!=='error'){queueMicrotask(()=>loadLineupData())}
+ if(lineupState==='error')return head+picker+`<div class="panel"><p>${t('Nie udało się wczytać danych eventu.','Could not load event data.')}</p><button class="btn outline" data-lu-reload>${t('Ponów','Retry')}</button></div></section>`;
+ if(!lineupData||lineupData.event!==lineupEvent)return head+picker+`<p class="panel">${t('Wczytywanie…','Loading…')}</p></section>`;
+ const e=EVENTS.find(x=>x.id===lineupEvent), L=lineupData.lineups||[], S=lineupData.signups||[];
+ const pending=L.filter(l=>l.status==='draft'||l.dirty).length;
+ const count=id=>L.filter(l=>l.drivers.some(d=>d.id===id)).length;
+ const signups=S.length?S.map(s=>`<article class="lu-signup"><div class="lu-signup-h">${faceHTML(s)}<div><b>${escapeHTML(s.name)}</b>${s.driver?'':`<small class="lu-warn">${t('bez roli kierowcy','no driver role')}</small>`}</div><span class="lu-count" title="${t('W ilu lineupach','In line-ups')}">${count(s.id)}</span></div>
+   <div class="lu-paces">${(s.classes||[]).map(c=>`<span class="class-chip" data-class="${escapeHTML(c)}">${escapeHTML(CLASS_NAMES[c]||c)} · ${escapeHTML(s.paces?.[c]||'—')}</span>`).join('')}</div>
+   <div class="lu-avail">${s.slots?.length?[...groupSlots(s.slots)].map(([k,v])=>`<b>${fmt(k,{weekday:'short',day:'numeric'})}</b> ${v.map(x=>x.time).join(', ')}`).join(' · '):s.days?.length?s.days.map(k=>fmt(k,{weekday:'short',day:'numeric',month:'short'})).join(', '):''}</div>
+   ${s.notes?`<p class="lu-notes">„${escapeHTML(s.notes)}”</p>`:''}</article>`).join(''):`<p class="note">${t('Nikt się jeszcze nie zapisał.','Nobody has signed up yet.')}</p>`;
+ const lineups=L.length?L.map(l=>`<article class="lu-card" data-class="${escapeHTML(l.class)}"><div class="lu-card-h"><div><b>${escapeHTML(l.name)}</b><span class="lu-status ${l.status==='draft'?'draft':l.dirty?'dirty':'pub'}">${l.status==='draft'?t('Roboczy','Draft'):l.dirty?t('Zmiany do publikacji','Unpublished changes'):t('Opublikowany','Published')}</span></div>
+   <div class="lu-card-a"><button class="btn outline" data-lu-edit="${l.id}">${t('Edytuj','Edit')}</button><button class="smalllink danger-link" data-lu-del="${l.id}">${t('Usuń','Delete')}</button></div></div>
+   <div class="lu-meta"><span class="class-chip" data-class="${escapeHTML(l.class)}">${escapeHTML(CLASS_NAMES[l.class]||l.class)}</span><span>${escapeHTML(l.car)}</span><span>🕒 ${startLabel(l.session)}</span></div>
+   <ul class="lu-drivers">${l.drivers.map(d=>`<li>${faceHTML(d)}<span>${escapeHTML(d.name)}</span>${l.status==='published'?respIcon(d.response):''}</li>`).join('')}</ul></article>`).join('')
+  :`<p class="note">${t('Brak lineupów. Kliknij „Utwórz lineup”.','No line-ups yet. Click “Create line-up”.')}</p>`;
+ return head+picker+`<div class="lu-toolbar"><div><h2>${label(e.name)}</h2><p class="meta">${label(eventTrack(e).name)} · ${range(e)} · ${S.length} ${t('zgłoszeń','sign-ups')}</p></div>
+ <div class="lu-actions"><button class="btn" data-lu-new>+ ${t('Utwórz lineup','Create line-up')}</button><button class="btn outline" data-lu-publish ${pending?'':'disabled'}>📣 ${t('Opublikuj lineupy','Publish line-ups')}${pending?` (${pending})`:''}</button></div></div>
+ <div class="lu-layout"><section><h3 class="lu-h">${t('Zgłoszenia','Sign-ups')} (${S.length})</h3><div class="lu-signups">${signups}</div></section>
+ <section><h3 class="lu-h">${t('Lineupy','Line-ups')} (${L.length})</h3><div class="lu-cards">${lineups}</div></section></div>
+ <p class="note">${t('Lineupy robocze widzi tylko administracja. Po kliknięciu „Opublikuj” bot wyśle kierowcom PV, a lineupy pojawią się w ich „Moich zapisach”.','Draft line-ups are visible to staff only. After “Publish” the bot DMs drivers and the line-ups appear in their “My entries”.')}</p></section>`;
+}
+function openLineupEditor(id){
+ const e=EVENTS.find(x=>x.id===lineupEvent);if(!e||!lineupData)return;
+ const l=id?lineupData.lineups.find(x=>x.id===id):null;
+ const classes=eventClasses(e), sessions=e.sessions||[];
+ lineupEdit={id:l?.id||null,version:l?.version??null,name:l?.name||'',cls:l?.class||(classes.length===1?classes[0]:''),car:l?.car||'',
+  session:l?.session||(sessions.length===1?sessions[0]:''),drivers:l?l.drivers.map(d=>d.id):[],showAll:false,busy:false,msg:''};
+ paintLineupEditor();if(!$('#lineupDlg').open)$('#lineupDlg').showModal();
+}
+function paintLineupEditor(focusSel){
+ const d=lineupEdit, e=EVENTS.find(x=>x.id===lineupEvent);if(!d||!e)return;
+ const S=lineupData.signups||[], sessions=e.sessions||[];
+ const busy=new Set((lineupData.lineups||[]).filter(l=>l.id!==d.id&&d.session&&l.session===d.session).flatMap(l=>l.drivers.map(x=>x.id)));
+ const list=S.filter(s=>d.showAll||availableAt(s,d.session)||d.drivers.includes(s.id));
+ $('#lineupBody').innerHTML=`<div class="race-head"><small>RWIN Endurance Racing Team / ${d.id?t('Edycja lineupu','Edit line-up'):t('Nowy lineup','New line-up')}</small><h2 id="lineupTitle">${label(e.name)}</h2></div>
+ <div class="race-content lu-form">
+  <label class="ib-field"><span>${t('Nazwa lineupu','Line-up name')}</span><input id="luName" maxlength="60" placeholder="${t('np. #91 RWIN Red','e.g. #91 RWIN Red')}" value="${escapeHTML(d.name)}"></label>
+  <div class="ib-field"><span>${t('Klasa','Class')}</span><div class="class-tiles">${eventClasses(e).map(c=>`<button class="class-tile" data-class="${c}" data-lu-class="${c}" aria-pressed="${d.cls===c}"><span>${CLASS_NAMES[c]}</span><i aria-hidden="true">✓</i></button>`).join('')}</div></div>
+  <label class="ib-field"><span>${t('Auto','Car')}</span><select id="luCar" ${d.cls?'':'disabled'}><option value="">${d.cls?t('Wybierz auto…','Choose a car…'):t('Najpierw wybierz klasę','Choose a class first')}</option>${(CARS[d.cls]||[]).map(c=>`<option ${c===d.car?'selected':''}>${escapeHTML(c)}</option>`).join('')}</select></label>
+  ${sessions.length?`<label class="ib-field"><span>${t('Godzina startu','Start time')}</span><select id="luSession"><option value="">${t('Wybierz start…','Choose a start…')}</option>${sessions.map(s=>`<option value="${escapeHTML(s)}" ${s===d.session?'selected':''}>${startLabel(s)}</option>`).join('')}</select></label>`:''}
+  <div class="ib-field"><span>${t('Kierowcy','Drivers')} (${d.drivers.length})</span>
+   <div class="lu-pick">${list.length?list.map(s=>{const on=d.drivers.includes(s.id), dis=busy.has(s.id)&&!on, away=!availableAt(s,d.session);
+     return `<button class="lu-pick-row" data-lu-driver="${escapeHTML(s.id)}" aria-pressed="${on}" ${dis?'disabled':''}>${faceHTML(s)}<span class="lu-pick-name"><b>${escapeHTML(s.name)}</b><small>${dis?t('w innym lineupie o tej godzinie','in another line-up at this time'):away?t('niedostępny o tej godzinie','not available at this time'):(s.classes||[]).map(c=>(CLASS_NAMES[c]||c)+' '+(s.paces?.[c]||'')).join(' · ')}</small></span>
+     ${d.cls&&s.paces?.[d.cls]?`<span class="lu-pace">${escapeHTML(s.paces[d.cls])}</span>`:''}<i aria-hidden="true">✓</i></button>`}).join(''):`<p class="note">${d.session?t('Nikt nie zgłosił dostępności na tę godzinę.','Nobody is available at this time.'):t('Brak zgłoszeń.','No sign-ups.')}</p>`}</div>
+   ${d.session?`<button class="smalllink" data-lu-showall>${d.showAll?t('Pokaż tylko dostępnych','Show available only'):t('Pokaż wszystkich zgłoszonych','Show all sign-ups')}</button>`:''}</div>
+  ${d.msg?`<p class="signup-msg" role="alert">${escapeHTML(d.msg)}</p>`:''}
+  <div class="signup-actions"><button class="btn" data-lu-save ${d.busy?'disabled':''}>💾 ${d.busy?t('Zapisuję…','Saving…'):t('Zapisz lineup roboczy','Save draft line-up')}</button><button class="btn outline" data-lu-cancel>${t('Anuluj','Cancel')}</button></div>
+ </div>`;
+ $('#lineupDlg .close').setAttribute('aria-label',t('Zamknij','Close'));
+ if(focusSel)$('#lineupBody').querySelector(focusSel)?.focus();
+}
+async function saveLineup(){
+ const d=lineupEdit;if(!d||d.busy)return;
+ d.name=$('#luName').value.trim();
+ if(!d.name||!d.cls||!d.car||((EVENTS.find(x=>x.id===lineupEvent)?.sessions||[]).length&&!d.session)||!d.drivers.length){d.msg=lineupErrors().INVALID_LINEUP;return paintLineupEditor()}
+ d.busy=true;d.msg='';paintLineupEditor();
+ try{
+   await rpc('mgr_lineup_save',{p_id:d.id,p_version:d.version,p_event:lineupEvent,p_name:d.name,p_class:d.cls,p_car:d.car,p_session:d.session||null,p_drivers:d.drivers});
+   lineupEdit=null;$('#lineupDlg').close();showToast(t('Lineup zapisany jako roboczy.','Draft line-up saved.'));await loadLineupData(true);
+ }catch(err){d.msg=lineupErrors()[err?.message]||t('Nie udało się zapisać. Spróbuj ponownie.','Could not save. Please try again.');if(err?.message==='LINEUP_CONFLICT')await loadLineupData(true)}
+ finally{if(lineupEdit){d.busy=false;paintLineupEditor()}}
+}
+async function deleteLineup(id){
+ const l=lineupData?.lineups?.find(x=>x.id===id);if(!l)return;
+ try{await rpc('mgr_lineup_delete',{p_id:id,p_version:l.version});showToast(t('Lineup usunięty.','Line-up deleted.'))}
+ catch(err){showToast(lineupErrors()[err?.message]||t('Nie udało się usunąć.','Could not delete.'))}
+ await loadLineupData(true);
+}
+async function publishLineups(){
+ try{const r=await rpc('mgr_publish',{p_event:lineupEvent});
+   showToast(t(`Opublikowano. Bot wyśle PV: ${r.notified}.`,`Published. Bot will DM: ${r.notified}.`));}
+ catch(err){showToast(lineupErrors()[err?.message]||t('Nie udało się opublikować.','Could not publish.'))}
+ await loadLineupData(true);
+}
+
+// ---------- Lineupy w Moich zapisach ----------
+let myLineups=null, myLineupsState='idle';
+async function loadMyLineups(){
+ if(!isDriver()||myLineupsState==='loading')return;
+ myLineupsState='loading';const owner=generation;
+ try{const r=await rpc('my_lineups');if(owner!==generation)return;myLineups=r||[];myLineupsState='ready'}
+ catch{if(owner!==generation)return;myLineupsState='error'}
+ if(page()==='entries')$('#main').innerHTML=entriesPage();
+}
+function myLineupsHTML(){
+ if(myLineupsState==='idle')queueMicrotask(loadMyLineups);
+ if(!myLineups?.length)return '';
+ return `<h2 class="calList">${t('Lineupy','Line-ups')}</h2>`+myLineups.map(x=>{
+  const e=EVENTS.find(v=>v.id===x.event);if(!e)return '';
+  const mine=x.lineups.filter(l=>l.drivers.some(d=>d.me)), others=x.lineups.filter(l=>!l.drivers.some(d=>d.me));
+  const card=(l,me)=>{const meD=l.drivers.find(d=>d.me);return `<article class="lu-card${me?' mine':''}" data-class="${escapeHTML(l.class)}"><div class="lu-card-h"><div><b>${escapeHTML(l.name)}</b>${me?`<span class="lu-status pub">${t('Twój lineup','Your line-up')}</span>`:''}</div>
+   ${me?`<div class="lu-card-a">${meD.response==='accepted'?`<span class="resp-big ok">✓ ${t('Zaakceptowano','Accepted')}</span>`:meD.response==='declined'?`<span class="resp-big no">✕ ${t('Odrzucono','Declined')}</span>`:''}
+    <button class="btn" data-lu-resp="accepted" data-lu-id="${l.id}" ${meD.response==='accepted'?'disabled':''}>✅ ${t('Akceptuję','Accept')}</button><button class="btn outline danger" data-lu-resp="declined" data-lu-id="${l.id}" ${meD.response==='declined'?'disabled':''}>❌ ${t('Odrzucam','Decline')}</button></div>`:''}</div>
+   <div class="lu-meta"><span class="class-chip" data-class="${escapeHTML(l.class)}">${escapeHTML(CLASS_NAMES[l.class]||l.class)}</span><span>${escapeHTML(l.car)}</span><span>🕒 ${startLabel(l.session)}</span></div>
+   <ul class="lu-drivers">${l.drivers.map(d=>`<li class="${d.me?'me':''}">${faceHTML(d)}<span>${escapeHTML(d.name)}</span>${respIcon(d.response)}</li>`).join('')}</ul></article>`};
+  return `<div class="panel lu-event"><span class="tag" data-cat="${escapeHTML(e.category)}">${categories()[e.category]||''}</span><h3>${label(e.name)}</h3><p class="meta">${range(e)}</p>
+   ${mine.map(l=>card(l,true)).join('')}${others.length?`<details class="lu-all"><summary>${t('Wszystkie lineupy','All line-ups')} (${x.lineups.length})</summary><div class="lu-cards">${others.map(l=>card(l,false)).join('')}</div></details>`:''}</div>`;
+ }).join('');
+}
+async function respondLineup(id,resp,btn){
+ btn.disabled=true;
+ try{await rpc('lineup_respond',{p_lineup:id,p_response:resp});showToast(resp==='accepted'?t('Potwierdzono obecność! 🏁','Attendance confirmed! 🏁'):t('Odrzucono. Administracja dostała informację.','Declined. Staff have been notified.'))}
+ catch{showToast(t('Nie udało się zapisać odpowiedzi.','Could not save your answer.'))}
+ myLineupsState='idle';await loadMyLineups();
+}
+
+document.addEventListener('input',e=>{
+ if(e.target.dataset?.pace&&signupDraft){const v=formatPace(e.target.value);e.target.value=v;signupDraft.paces[e.target.dataset.pace]=v;e.target.setAttribute('aria-invalid',String(!!v&&!PACE_RE.test(v)))}
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='luCar'&&lineupEdit)lineupEdit.car=e.target.value;
+ if(e.target.id==='luSession'&&lineupEdit){lineupEdit.session=e.target.value;lineupEdit.name=$('#luName').value;paintLineupEditor('#luSession')}
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.luEvent){lineupEvent=b.dataset.luEvent;lineupData=null;lineupState='idle';$('#main').innerHTML=lineupsPage()}
+ else if(b.hasAttribute('data-lu-past')){lineupShowPast=!lineupShowPast;$('#main').innerHTML=lineupsPage()}
+ else if(b.hasAttribute('data-lu-reload'))loadLineupData();
+ else if(b.hasAttribute('data-lu-new'))openLineupEditor(null);
+ else if(b.dataset.luEdit)openLineupEditor(b.dataset.luEdit);
+ else if(b.dataset.luDel){if(b.dataset.armed)deleteLineup(b.dataset.luDel);else{b.dataset.armed='1';b.textContent=t('Na pewno usunąć?','Really delete?');setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=t('Usuń','Delete')}},4000)}}
+ else if(b.hasAttribute('data-lu-publish')){if(b.dataset.armed)publishLineups();else{b.dataset.armed='1';b.textContent=t('Na pewno? Bot wyśle PV kierowcom','Sure? The bot will DM drivers');setTimeout(()=>{if(b.isConnected)$('#main').innerHTML=lineupsPage()},5000)}}
+ else if(b.dataset.luClass&&lineupEdit){lineupEdit.name=$('#luName').value;if(lineupEdit.cls!==b.dataset.luClass){lineupEdit.cls=b.dataset.luClass;lineupEdit.car=(CARS[lineupEdit.cls]||[]).length===1?CARS[lineupEdit.cls][0]:''}paintLineupEditor(`[data-lu-class="${b.dataset.luClass}"]`)}
+ else if(b.dataset.luDriver&&lineupEdit){lineupEdit.name=$('#luName').value;const a=lineupEdit.drivers,id=b.dataset.luDriver;lineupEdit.drivers=a.includes(id)?a.filter(x=>x!==id):[...a,id];paintLineupEditor(`[data-lu-driver="${id}"]`)}
+ else if(b.hasAttribute('data-lu-showall')&&lineupEdit){lineupEdit.name=$('#luName').value;lineupEdit.showAll=!lineupEdit.showAll;paintLineupEditor('[data-lu-showall]')}
+ else if(b.hasAttribute('data-lu-save'))saveLineup();
+ else if(b.hasAttribute('data-lu-cancel')){lineupEdit=null;$('#lineupDlg').close()}
+ else if(b.dataset.luResp)respondLineup(b.dataset.luId,b.dataset.luResp,b);
+});
+setInterval(()=>{if(!document.hidden&&page()==='lineups'&&isManager()&&!lineupEdit&&lineupState==='ready')loadLineupData(true)},15000);
+
+
 // ===== Wersja 4: zapisy, Moje zapisy, Strategia SOON, przewodnik =====
 
 const clockFmt=()=>new Intl.DateTimeFormat(locale(),{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -1306,7 +1544,8 @@ function signupSummary(e,r){
 const signupErrors=()=>({NOT_DRIVER:t('Zapisy są tylko dla kierowców RWIN (rola kierowcy + przedstawienie).','Sign-ups are for RWIN drivers only.'),
  EVENT_CLOSED:t('Zapisy na ten event są już zamknięte.','Sign-ups for this event are closed.'),
  EVENT_NOT_FOUND:t('Tego eventu nie ma już w kalendarzu.','This event is no longer in the calendar.'),
- INVALID_SIGNUP:t('Sprawdź swój wybór i spróbuj ponownie.','Check your selection and try again.')});
+ INVALID_SIGNUP:t('Sprawdź swój wybór i spróbuj ponownie.','Check your selection and try again.'),
+ INVALID_PACE:t('Sprawdź tempo wyścigowe: format 01:52.000.','Check your race pace: format 01:52.000.')});
 
 async function loadMySignups(){
  if(!isDriver()||mySignupsState==='loading')return;
@@ -1336,7 +1575,7 @@ async function openSignup(id){
  const e=EVENTS.find(x=>x.id===id);if(!e)return;
  const mine=mySignups?.get(id);
  const allowed=eventClasses(e);
- signupDraft={id,slots:new Set(mine?.slots||[]),days:new Set(mine?.days||[]),classes:new Set((mine?.classes?.length?mine.classes:mine?.class?[mine.class]:allowed.length===1?allowed:[]).filter(c=>allowed.includes(c))),notes:mine?.notes||'',mine:!!mine,busy:false,msg:'',armed:false};
+ signupDraft={id,slots:new Set(mine?.slots||[]),days:new Set(mine?.days||[]),classes:new Set((mine?.classes?.length?mine.classes:mine?.class?[mine.class]:allowed.length===1?allowed:[]).filter(c=>allowed.includes(c))),paces:{...(mine?.paces||{})},notes:mine?.notes||'',mine:!!mine,busy:false,msg:'',armed:false};
  paintSignup();
  if(!$('#signup').open)$('#signup').showModal();
 }
@@ -1347,7 +1586,7 @@ function paintSignup(focusSel){
  const training=e.category==='training', sessions=e.sessions||[];
  let pick;
 const tiles=`<h3>${t('Klasa','Class')}</h3><p class="race-note">${t('Wybierz klasy, którymi chcesz jechać. Możesz zaznaczyć kilka.','Pick the classes you want to race. You can select more than one.')}</p>
- <div class="class-tiles">${eventClasses(e).map(c=>`<button class="class-tile" data-class="${c}" data-pick-class="${c}" aria-pressed="${d.classes.has(c)}"><span>${CLASS_NAMES[c]||c}</span><i aria-hidden="true">✓</i></button>`).join('')}</div>`;
+ <div class="class-tiles">${eventClasses(e).map(c=>`<button class="class-tile" data-class="${c}" data-pick-class="${c}" aria-pressed="${d.classes.has(c)}"><span>${CLASS_NAMES[c]||c}</span><i aria-hidden="true">✓</i></button>`).join('')}</div>`+paceFields(d);
  if(training){
    pick=tiles;
  }else if(sessions.length){
@@ -1360,7 +1599,7 @@ const tiles=`<h3>${t('Klasa','Class')}</h3><p class="race-note">${t('Wybierz kla
    <div class="pick-row">${eventDays(e).map(k=>`<button class="pick" data-pick-day="${k}" aria-pressed="${d.days.has(k)}">${fmt(k,{weekday:'short',day:'numeric',month:'short'})}</button>`).join('')}</div>`;
  }
  const notes=training?'':`<label class="signup-notes"><span>${t('Uwagi (opcjonalnie)','Notes (optional)')}</span><textarea id="signupNotes" maxlength="500" rows="3" placeholder="${t('np. mogę max 2 stinty, wolę jechać nocą','e.g. max 2 stints, prefer night')}">${escapeHTML(d.notes)}</textarea><small id="notesCount">${d.notes.length} / 500</small></label>`;
- $('#signupBody').innerHTML=`<div class="race-head"><small>RWIN Racing / ${t('Zapis na event','Event sign-up')}</small><h2 id="signupTitle">${label(e.name)}</h2>
+ $('#signupBody').innerHTML=`<div class="race-head"><small>RWIN Endurance Racing Team / ${t('Zapis na event','Event sign-up')}</small><h2 id="signupTitle">${label(e.name)}</h2>
  <p class="signup-sub">${label(eventTrack(e).name)} · ${range(e)} · 🔒 ${t('Zapisy do','Sign-ups until')} ${escapeHTML(closesText(e))}</p></div>
  <div class="race-content">${signupsClosed(e)?`<p class="signup-msg">🔒 ${t('Zapisy na ten event są już zamknięte.','Sign-ups for this event are closed.')}</p>`:pick+notes}
  ${d.msg?`<p class="signup-msg" role="alert">${escapeHTML(d.msg)}</p>`:''}
@@ -1374,12 +1613,14 @@ async function saveSignup(){
  const d=signupDraft, e=EVENTS.find(x=>x.id===d.id);if(!e||d.busy)return;
  const training=e.category==='training';
  if(!d.classes.size){d.msg=t('Wybierz przynajmniej jedną klasę.','Choose at least one class.');return paintSignup()}
+ const noPace=[...d.classes].find(c=>!PACE_RE.test(d.paces[c]||''));
+ if(noPace){d.msg=t('Wpisz tempo wyścigowe dla klasy ','Enter your race pace for ')+CLASS_NAMES[noPace]+t(' (np. 01:52.000).',' (e.g. 01:52.000).');return paintSignup(`[data-pace="${noPace}"]`)}
  const slots=[...d.slots].filter(s=>(e.sessions||[]).includes(s));
  const days=(e.sessions||[]).length?[...new Set(slots.map(s=>dateKey(new Date(s))))]:[...d.days];
  if(!training&&!slots.length&&!days.length){d.msg=t('Zaznacz przynajmniej jeden termin.','Select at least one option.');return paintSignup()}
  d.busy=true;d.msg='';paintSignup();
  try{
-   await rpc('signup',{p_event:d.id,p_slots:training?[]:slots,p_days:training?[]:days,p_classes:[...d.classes],p_notes:training?'':d.notes});
+   await rpc('signup',{p_event:d.id,p_slots:training?[]:slots,p_days:training?[]:days,p_classes:[...d.classes],p_notes:training?'':d.notes,p_paces:Object.fromEntries([...d.classes].map(c=>[c,d.paces[c]]))});
    mySignupsState='idle';await loadMySignups();syncPublic();
    if($('#signup').open)$('#signup').close();
    showToast(d.mine?t('Zapisano zmiany.','Changes saved.'):t('Jesteś zapisany! 🏁','You are signed up! 🏁'));
@@ -1398,24 +1639,24 @@ async function leaveSignup(id,fromDialog){
 
 function entriesPage(){
  const title=navLabels().entries;
- const head=`<section class="page"><div class="kicker">RWIN Racing</div><h1>${title}</h1>`;
+ const head=`<section class="page"><div class="kicker">RWIN Endurance Racing Team</div><h1>${title}</h1>`;
  if(!isDriver())return head+`<p class="panel">${accountUser?t('Zapisy są dostępne dla zweryfikowanych kierowców RWIN.','Entries are available to verified RWIN drivers.'):t('Zaloguj się, aby zobaczyć swoje zapisy.','Sign in to see your entries.')}</p></section>`;
  if(mySignupsState==='idle')queueMicrotask(loadMySignups);
  if(mySignupsState==='error')return head+`<div class="panel"><p>${t('Nie udało się wczytać zapisów.','Could not load your entries.')}</p><button class="btn outline" data-reload-signups>${t('Ponów','Retry')}</button></div></section>`;
  if(!mySignups)return head+`<p class="panel">${t('Wczytywanie…','Loading…')}</p></section>`;
  const rows=[...mySignups.values()].map(r=>({r,e:EVENTS.find(x=>x.id===r.event)})).filter(x=>x.e);
- if(!rows.length)return head+`<div class="panel"><h2>${t('Nie masz jeszcze zapisów','No entries yet')}</h2><p>${t('Otwórz Kalendarz, kliknij wyścig i wybierz „Zapisz się”.','Open the Calendar, pick a race and choose “Sign up”.')}</p><a class="btn" href="#calendar">${icon('cal')}${t('Otwórz kalendarz','Open calendar')}</a></div></section>`;
- return head+rows.map(({r,e})=>{
+ if(!rows.length)return head+myLineupsHTML()+`<div class="panel"><h2>${t('Nie masz jeszcze zapisów','No entries yet')}</h2><p>${t('Otwórz Kalendarz, kliknij wyścig i wybierz „Zapisz się”.','Open the Calendar, pick a race and choose “Sign up”.')}</p><a class="btn" href="#calendar">${icon('cal')}${t('Otwórz kalendarz','Open calendar')}</a></div></section>`;
+ return head+myLineupsHTML()+`<h2 class="calList">${t('Moje zapisy','My entries')}</h2>`+rows.map(({r,e})=>{
    const sameMonth=e.start.slice(0,7)===e.end.slice(0,7), days=e.start.slice(-2)+(sameMonth&&e.start!==e.end?'–'+e.end.slice(-2):'');
    return `<article class="racecard entry-card"><div class="date">${days}<small>${fmt(e.start,{month:'short',year:'numeric'}).toUpperCase()}</small></div>
-   <div class="raceinfo"><span class="tag">${categories()[e.category]||''}</span><h3>${label(e.name)}</h3><div class="meta">${label(eventTrack(e).name)} · ${escapeHTML(e.duration||'')}</div>
+   <div class="raceinfo"><span class="tag" data-cat="${escapeHTML(e.category)}">${categories()[e.category]||''}</span><h3>${label(e.name)}</h3><div class="meta">${label(eventTrack(e).name)} · ${escapeHTML(e.duration||'')}</div>
    <div class="entry-pick">${signupSummary(e,r)}</div>${r.notes?`<div class="note">${t('Uwagi','Notes')}: ${escapeHTML(r.notes)}</div>`:''}</div>
    <div class="entry-actions">${!signupsClosed(e)?`<button class="btn outline" data-signup="${escapeHTML(e.id)}">${t('Edytuj','Edit')}</button><button class="smalllink" data-unsign="${escapeHTML(e.id)}">${t('Wypisz się','Leave')}</button>`:`<span class="race-note">${e.end<today()?t('Zakończony','Finished'):'🔒 '+t('Zapisy zamknięte','Sign-ups closed')}</span>`}</div></article>`;
  }).join('')+'</section>';
 }
 
 function strategyPage(){
- return `<section class="page soon-page"><div class="kicker">RWIN Racing</div><h1>${navLabels().strategy}</h1>
+ return `<section class="page soon-page"><div class="kicker">RWIN Endurance Racing Team</div><h1>${navLabels().strategy}</h1>
  <div class="soon" aria-label="Soon">SOON</div><p class="intro">${t('Planer strategii (stinty, paliwo, zmiany kierowców) pojawi się razem z programem RWIN.','The strategy planner (stints, fuel, driver swaps) is coming with the RWIN app.')}</p></section>`;
 }
 
@@ -1527,7 +1768,7 @@ function GUIDE(){
  {tag:t('Witaj','Welcome'),title:t('Witaj','Welcome'),
   lead:t('Miło, że tu jesteś! Niezależnie od tego, czy stawiasz pierwsze kroki w simracingu, czy masz już za sobą setki wyścigów, u nas znajdziesz miejsce dla siebie. Poznaj nas bliżej i przekonaj się, jak wygląda ściganie w barwach RWIN.','Great to have you here! Whether you are taking your first steps in sim racing or have hundreds of races behind you, there is a place for you with us. Get to know us and see what racing in RWIN colours looks like.'),
   body:()=>gBranches([
-   ['helmet',t('Kim jesteśmy?','Who are we?'),t('RWIN Racing to międzynarodowy zespół simracingowy założony w Polsce. Łączy nas pasja do motorsportu, rywalizacji i ciągłego rozwoju.','RWIN Racing is an international sim racing team founded in Poland, united by a passion for motorsport, competition and constant improvement.')],
+   ['helmet',t('Kim jesteśmy?','Who are we?'),t('RWIN Endurance Racing Team to międzynarodowy zespół simracingowy założony w Polsce. Łączy nas pasja do motorsportu, rywalizacji i ciągłego rozwoju.','RWIN Endurance Racing Team is an international sim racing team founded in Poland, united by a passion for motorsport, competition and constant improvement.')],
    ['flag',t('Co robimy?','What do we do?'),t('Ścigamy się w wyścigach długodystansowych w Le Mans Ultimate: Special Events, Weekly Races, championshipy i wspólne treningi.','We race endurance events in Le Mans Ultimate: Special Events, Weekly Races, championships and team practice.')],
    ['radar',t('Kogo szukamy?','Who are we looking for?'),t('Kierowców na każdym poziomie, którzy chcą się rozwijać, jeździć czysto i działać w zespole.','Drivers of every level who want to improve, race clean and work as a team.')],
    ['shield',t('Nasz kodeks','Our code'),t('Czysta jazda, szacunek na torze i na Discordzie, punktualność i pomoc innym.','Clean racing, respect on track and on Discord, punctuality and helping others.')]])
@@ -1548,18 +1789,7 @@ function GUIDE(){
   body:()=>introBuilder(guideState()),gate:()=>guideState().verified,gateMsg:()=>t('Czekamy na potwierdzenie od bota.','Waiting for the bot to confirm.')},
  {tag:t('Start','Start'),title:t('Na start!','Lights out!'),
   lead:t('Zaloguj się przez Discord. Bot sprawdzi, czy jesteś na serwerze, czy się przedstawiłeś i czy masz rolę kierowcy.','Sign in with Discord. The bot checks you are on the server, introduced yourself and have the driver role.'),
-  body:()=>`<div class="gd-lights" aria-hidden="true">${'<i></i>'.repeat(5)}</div>`+(accountUser?`<p class="gd-done">✓ ${t('Jesteś zalogowany. Dalej pokażemy, jak korzystać ze strony.','You are signed in. Next: how to use the site.')}</p>`:`<div class="actions"><button class="login gd-go" data-guide-login>${icon('discord')}${t('Zaloguj','Sign in')}</button></div>`),
-  gate:()=>!!accountUser,gateMsg:()=>t('Zaloguj się, żeby zobaczyć instrukcję.','Sign in to see the instructions.')},
- {tag:t('Strona','Site'),title:t('Jak korzystać ze strony','Using the site'),
-  lead:t('Krótka instrukcja: gdzie co jest i jak zapisać się na wyścig.','A short tour: where things are and how to sign up for a race.'),
-  body:()=>gIList([
-   ['home',t('Strona główna','Home'),t('najbliższy event z odliczaniem do startu i listą zapisanych','the next event with a countdown and who has signed up')],
-   ['cal',t('Kalendarz','Calendar'),t('wszystkie wyścigi i filtry kategorii; kliknij wyścig, żeby zobaczyć szczegóły; minione dni są szare','all races and category filters; click a race for details; past days are grey')],
-   ['pen',t('Zapisz się','Sign up'),t('w szczegółach wyścigu wybierz klasy, dni i godziny startów; pilnuj terminu „Zapisy do”','in race details pick classes, days and start times; watch the “Sign-ups until” deadline')],
-   ['list',t('Moje zapisy','My entries'),t('Twoje zapisy; edytuj albo wypisz się przed zamknięciem zapisów','your entries; edit or leave before sign-ups close')],
-   ['users',t('Kierowcy','Drivers'),t('About us → Kierowcy: karty i profile kierowców RWIN','About us → Drivers: RWIN driver cards and profiles')],
-   ['lock',t('Status konta','Account status'),t('„Czekamy na przedstawienie” = napisz na #o-mnie; zapisy odblokowuje rola kierowcy','“Waiting for your introduction” = post in #o-mnie; the driver role unlocks entries')]])
-   +`<div class="actions"><button class="btn gd-go" data-guide-close>${t('Do roboty!','Let’s go!')} 🏁</button></div>`}
+  body:()=>`<div class="gd-lights" aria-hidden="true">${'<i></i>'.repeat(5)}</div>`+(accountUser?`<p class="gd-done">✓ ${t('Jesteś zalogowany.','You are signed in.')}</p><div class="actions"><button class="btn gd-go" data-guide-close>${t('Do roboty!','Let’s go!')} 🏁</button></div>`:`<div class="actions"><button class="login gd-go" data-guide-login>${icon('discord')}${t('Zaloguj','Sign in')}</button></div>`)}
  ];
 }
 function maxReachable(s){ // dalej niż S3 tylko po wysłaniu, S5 tylko po zalogowaniu
@@ -1584,7 +1814,7 @@ function paintGuide(focusSel){
  const blocked=cur.gate&&!cur.gate();
  $('#guideContent').innerHTML=`<div class="gd">
  <div class="gd-main">
-  <div class="gd-sectors" style="--n:${steps.length}" role="list" aria-label="${t('Postęp','Progress')}">${steps.map((x,n)=>`<button role="listitem" class="gd-sector${n<i||n<=s.max&&n!==i&&n<=reach?' done':''}${n===i?' cur':''}" data-guide-step="${n}" ${n>reach?'disabled':''} aria-label="${t('Sektor','Sector')} ${n+1}: ${x.title}"><i></i><span>S${n+1}${n===steps.length-1&&!accountUser?' 🔒':''}</span></button>`).join('')}</div>
+  <div class="gd-sectors" style="--n:${steps.length}" role="list" aria-label="${t('Postęp','Progress')}">${steps.map((x,n)=>`<button role="listitem" class="gd-sector${n<i||n<=s.max&&n!==i&&n<=reach?' done':''}${n===i?' cur':''}" data-guide-step="${n}" ${n>reach?'disabled':''} aria-label="${t('Sektor','Sector')} ${n+1}: ${x.title}"><i></i><span>S${n+1}</span></button>`).join('')}</div>
   <div class="gd-kicker"><span>${t('Sektor','Sector')} ${i+1} / ${steps.length}</span><span>${cur.tag}</span></div>
   <h2 id="guideTitle" tabindex="-1">${cur.title}</h2>
   <p class="gd-lead">${cur.lead}</p>
@@ -1592,7 +1822,7 @@ function paintGuide(focusSel){
   <div class="gd-foot">${i?`<button class="btn outline" data-guide-step="${i-1}">← ${t('Wstecz','Back')}</button>`:'<span></span>'}
    ${last?'':`<div class="gd-foot-r">${blocked?`<span class="gd-gate">${cur.gateMsg()}</span>`:''}<button class="btn" data-guide-step="${i+1}" ${blocked?'disabled':''}>${t('Dalej','Next')} →</button></div>`}</div>
  </div>
- <div class="gd-poster" aria-hidden="true"><span class="crop"></span><div class="gd-poster-top"><span>RWIN RACING</span><span>${t('PRZEWODNIK','GUIDE')}</span></div>
+ <div class="gd-poster" aria-hidden="true"><span class="crop"></span><div class="gd-poster-top"><span>RWIN ENDURANCE RACING TEAM</span><span>${t('PRZEWODNIK','GUIDE')}</span></div>
   <div class="gd-num">${String(i+1).padStart(2,'0')}</div><svg class="gd-mark"><use href="#rwin-mark"/></svg>
   <div class="gd-poster-bottom"><span class="serial"></span><span>${cur.tag.toUpperCase()}</span><span class="ticks"></span></div></div>
  </div>`;
@@ -1634,7 +1864,6 @@ document.addEventListener('click',e=>{
    saveGuide(s);paintGuide(`[data-ib="${k}"][data-ib-value="${v}"]`)}
  else if(b.hasAttribute('data-ib-copy'))copyIntro();
  else if(b.hasAttribute('data-guide-close'))$('#guide').close();
- else if(b.id==='guideOpen'){closeAccount();openGuide(GUIDE().length-1)}
 });
 
 document.addEventListener('input',e=>{
@@ -1645,7 +1874,7 @@ document.addEventListener('change',e=>{if(e.target.id==='fovRatio')updateFov()})
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.guideStep!==undefined)guideGo(Number(b.dataset.guideStep));
- else if(b.hasAttribute('data-guide-login')){try{localStorage.setItem(GUIDE_AFTER,'1')}catch{}$('#guide').close();startDiscordLogin()}
+ else if(b.hasAttribute('data-guide-login')){$('#guide').close();startDiscordLogin()}
  else if(b.dataset.signup)openSignup(b.dataset.signup);
  else if(b.dataset.slot&&signupDraft){const s=signupDraft.slots;s.has(b.dataset.slot)?s.delete(b.dataset.slot):s.add(b.dataset.slot);signupDraft.msg='';paintSignup(`[data-slot="${CSS.escape(b.dataset.slot)}"]`)}
  else if(b.dataset.slotDay&&signupDraft){const e2=EVENTS.find(x=>x.id===signupDraft.id), day=(e2.sessions||[]).filter(s=>dateKey(new Date(s))===b.dataset.slotDay), all=day.every(s=>signupDraft.slots.has(s));
