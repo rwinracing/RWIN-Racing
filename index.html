@@ -1263,6 +1263,7 @@ async function logout() {
   try {
     const {error} = await authClient.auth.signOut({scope:'local'});
     if (error) throw error;
+    try{localStorage.removeItem('rwin.loggedBefore')}catch{}
     applyUser(null);
   } catch {
     notifyAuth('logout');
@@ -1827,7 +1828,7 @@ function openGuide(step){
 // Kto już kiedyś się zalogował na tym urządzeniu, idzie od razu do Discorda (bez przewodnika)
 const LOGGED_KEY='rwin.loggedBefore';
 const loggedBefore=()=>{try{return localStorage.getItem(LOGGED_KEY)==='1'}catch{return false}};
-const loginOrGuide=()=>{const g=guideState();return loggedBefore()||(g.finished&&g.verified)?startDiscordLogin():openGuide()};
+const loginOrGuide=()=>loggedBefore()?startDiscordLogin():openGuide(0);
 function updateFov(){}
 $('#guide').addEventListener('keydown',e=>{
  if(e.target.matches('input,select,textarea'))return;
