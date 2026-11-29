@@ -432,27 +432,7 @@ const official = {
 
 };
 
-const EVENTS = [
-
-  {...official, id:'bahrain-2026', name:'8 Hours Bahrain', trackId:'bahrain',
-
-    start:'2026-11-13', end:'2026-11-15', duration:'8 h'},
-
-  {...official, id:'monza-2026', name:'6 Hours Monza', trackId:'monza',
-
-    start:'2026-11-20', end:'2026-11-22', duration:'6 h'},
-
-  {...official, id:'silverstone-2026', name:'6 Hours Silverstone', trackId:'silverstone',
-
-    start:'2026-12-04', end:'2026-12-06', duration:'6 h'},
-
-  {...official, id:'december-2026', name:{pl:'6 godzin • tor do ogłoszenia',en:'6 Hours • venue TBA'},
-
-    trackId:'tba', start:'2026-12-18', end:'2026-12-20', duration:'6 h',
-
-    description:{pl:'Klasy samochodów: Hypercar, WEC LMP2 i LMGT3.',en:'Car classes: Hypercar, WEC LMP2 and LMGT3.'}}
-
-];
+const EVENTS = []; // wydarzenia przychodzą tylko z bazy (/wydarzenie na Discordzie)
 
 // SKŁAD. Przykładowy format wpisu: {name: 'Imię i nazwisko', avatar: 'assets/avatar.png'}.
 
@@ -674,7 +654,7 @@ function renderNext(){
 
  const next=nextStart();
 
- const track=next?eventTrack(next.event):TRACKS.silverstone;
+ const track=next?eventTrack(next.event):TRACKS.tba;
 
  const name=label(track.name);
 
@@ -688,7 +668,7 @@ function renderNext(){
 
  `<a class="btn" href="#calendar">${icon('cal')}${t('Otwórz kalendarz','Open calendar')}</a>`}</div>
 
- <figure class="event-photo is-fallback"><figcaption>${name}</figcaption></figure>`;
+ <figure class="event-photo is-fallback">${next?`<figcaption>${name}</figcaption>`:''}</figure>`;
 
  const figure=block.querySelector('figure');
 
@@ -1171,7 +1151,7 @@ function protectState(){
 }
 function applyUser(user){
  if((accountUser?.id||null)===(user?.id||null)){accountUser=user;paintAccount();return}
- accountUser=user;generation++;gateJob=null;
+ accountUser=user;generation++;gateJob=null;if(user){try{localStorage.setItem('rwin.loggedBefore','1')}catch{}}
  if(user&&user.id!==deniedUser)deniedUser='';
  protectState();render();
  if(user)setTimeout(checkAccess,0);
@@ -1844,7 +1824,10 @@ function openGuide(step){
  paintGuide();if(!$('#guide').open)$('#guide').showModal();
  $('#guideTitle')?.focus({preventScroll:true});
 }
-const loginOrGuide=()=>openGuide();
+// Kto już kiedyś się zalogował na tym urządzeniu, idzie od razu do Discorda (bez przewodnika)
+const LOGGED_KEY='rwin.loggedBefore';
+const loggedBefore=()=>{try{return localStorage.getItem(LOGGED_KEY)==='1'}catch{return false}};
+const loginOrGuide=()=>{const g=guideState();return loggedBefore()||(g.finished&&g.verified)?startDiscordLogin():openGuide()};
 function updateFov(){}
 $('#guide').addEventListener('keydown',e=>{
  if(e.target.matches('input,select,textarea'))return;
