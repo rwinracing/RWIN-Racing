@@ -1,0 +1,45 @@
+// CHANGELOG RWIN PITWALL — ten plik czyta zakładka „Strategia” na rwinracing.pl
+//
+// Jak dodać nową wersję (zawsze NA GÓRZE, pod tymi komentarzami):
+//   ## wersja | data | plik instalatora | rozmiar
+//   - zmiana po polsku || ta sama zmiana po angielsku
+//
+// Pierwsza wersja od góry = przycisk „Pobierz aplikację”.
+// Plik instalatora wgraj do folderu „pitwall” na GitHubie (obok tego pliku).
+// Zamiast nazwy pliku możesz wpisać pełny link (https://...).
+// Linie zaczynające się od // są pomijane. Część po || jest opcjonalna (wersja angielska).
+
+## 0.5.0-beta | 2026-12-07 | RWIN-PitWall-Setup-0.5.0-beta.exe | 10,7 MB
+- Prawdziwy instalator z kreatorem — bez instalowania Pythona || Proper setup wizard — no Python install needed
+- Automatyczne aktualizacje: PitWall sam pobiera i instaluje nowe wersje, gdy nie jedziesz || Automatic updates: PitWall downloads and installs new versions when you are not driving
+- Logowanie przez Discord w przeglądarce || Sign in with Discord in your browser
+- Zespół RWIN: eventy z zapisami, Puls ekipy, Twoje lineupy z Akceptuję / Odrzucam || RWIN Team: events with sign-ups, Team pulse, your line-ups with Accept / Decline
+- Składy krok po kroku: Termin, Auto, Stinty, Wynik || Line-ups step by step: Start time, Car, Stints, Result
+- Strategia na żywo dla całego składu przez internet + komunikaty od inżyniera na nakładce || Live strategy for the whole crew over the internet + engineer messages on an overlay
+- Setupy: tor → klasa → model auta || Setups: track → class → car model
+
+## 0.4.1-beta
+- Rozmiar nakładek zmieniany myszką (50–250%) || Resize overlays with the mouse (50–250%)
+- Nowy radar i anty-divebomb bez fałszywych alarmów || New radar and anti-divebomb without false alarms
+- Uszkodzenia jako sylwetka auta, więcej danych w klasyfikacji || Damage shown as a car silhouette, more data in standings
+- Nakładki znikają w menu gry, w garażu i po przełączeniu okna || Overlays hide in the game menu, in the garage and when you switch windows
+
+## 0.4-beta
+- Nowe logo i instalator z oknem || New logo and windowed installer
+- Język angielski i polski || English and Polish
+- Setupy jako osobna zakładka z „Dodaj do LMU” || Setups as a separate tab with “Add to LMU”
+- Nowe nakładki: flagi, powrót na tor, uszkodzenia, pit stop, zawieszenie, pogoda || New overlays: flags, rejoin, damage, pit stop, ride height, weather
+- Analiza: kanały, sektory, statystyki, okrążenie idealne, eksport sesji || Analysis: channels, sectors, statistics, ideal lap, session export
+
+## 0.3-beta
+- Nowy wygląd nakładek, wykres pedałów, radar i mapa toru || New overlay look, input graph, radar and track map
+- Telemetria każdego okrążenia i porównanie okrążeń A/B || Telemetry for every lap and A/B lap comparison
+- Rekordy (PB) w bazie zespołu || Personal bests in the team database
+- Strategia na żywo: paliwo, energia, postoje, stinty || Live strategy: fuel, energy, pit stops, stints
+
+## 0.2-beta
+- Analiza okrążeń i ocena tempa || Lap analysis and pace rating
+- Konto RWIN w aplikacji: wydarzenia, zapisy, lineupy || RWIN account in the app: events, sign-ups, line-ups
+
+## 0.1-beta
+- Pierwsza wersja: telemetria LMU, 9 nakładek, panel i tryb demo || First version: LMU telemetry, 9 overlays, panel and demo mode
