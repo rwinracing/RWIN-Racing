@@ -9,6 +9,36 @@
 // Zamiast nazwy pliku możesz wpisać pełny link (https://...).
 // Linie zaczynające się od // są pomijane. Część po || jest opcjonalna (wersja angielska).
 
+## 0.6.2-beta | 2026-12-09 | RWIN-PitWall-Setup-0.6.2-beta.exe | 15,7 MB
+- Nowe tory z LMU 1.5: Watkins Glen i Indianapolis w Setupach i w ocenie tempa || New LMU 1.5 tracks: Watkins Glen and Indianapolis in Setups and pace rating
+- Naprawione dodawanie setupów po zamknięciu formularza — bez restartu aplikacji || Fixed adding setups after closing the form — no app restart needed
+
+## 0.6.1-beta | 2026-12-09
+- Ekran startowy bez gry: status LMU, ostatnia sesja, Twoje rekordy, najbliższy event i tryb demo || Start screen without the game: LMU status, last session, your records, next event and demo mode
+- Analiza bez gry od razu pokazuje ostatnią zapisaną sesję || Analysis without the game shows your last saved session right away
+- Strategia składu przed wyścigiem: start za…, plan stintów i kto jedzie kiedy || Crew strategy before the race: countdown, stint plan and who drives when
+- Okno pit stopu jako pasek + jasne komunikaty „zjedź najpóźniej na okr. X” || Pit window as a bar + clear “box by lap X” messages
+- Koniec migania statusu i nakładek w garażu i menu || No more flickering status and overlays in the garage and menu
+- Poprawki: ocena tempa tylko z pasującej klasy, energia do dolania max 100%, ostre podglądy na ekranach 4K || Fixes: pace rating only from the matching class, energy refill capped at 100%, sharp previews on 4K screens
+
+## 0.6-beta | 2026-12-08
+- Uszkodzenia: prawdziwe rysunki aut z góry (Hypercar, LMP2, LMP3, GT3/GTE) ze świecącymi panelami || Damage: real top-down car drawings (Hypercar, LMP2, LMP3, GT3/GTE) with glowing panels
+- Nowa nakładka: Trener hamowania — odliczanie do punktu hamowania i ocena po zakręcie || New overlay: Brake coach — countdown to your braking point and feedback after the corner
+- Mapa toru: auta w kolorach klas, numery pozycji, auta w alei serwisowej || Track map: cars in class colours, position numbers, cars in the pit lane
+- Porównanie z kolegą z ekipy: telemetria rekordu innego kierowcy RWIN || Compare with a teammate: telemetry of another RWIN driver’s record
+- Raport z sesji — jednym kliknięciem kopiujesz na Discord || Session report — copy it to Discord in one click
+- Pełne tłumaczenie EN/PL || Full EN/PL translation
+
+## 0.5.2-beta
+- Ustawienia → Program i aktualizacje: Twoja wersja i przycisk „Sprawdź aktualizacje” || Settings → App & updates: your version and a “Check for updates” button
+- Strategia na żywo: okrążenia i telemetria wczytują się od razu po wybraniu składu || Live strategy: laps and telemetry load right after picking a crew
+- Polskie przecinki w liczbach, nowe wskazówki w Pomocy || Polish decimal commas, new tips in Help
+
+## 0.5.1-beta
+- Blokowanie kół i ABS widoczne na wykresie hamulca || Wheel lock and ABS shown on the brake trace
+- Nakładka Uszkodzenia z sylwetką Twojego auta || Damage overlay with your car’s silhouette
+- Pakiety setupów: kilka plików naraz (wyścig, kwalifikacje, deszcz, noc) i „Dodaj wszystkie do LMU” || Setup packs: several files at once (race, quali, wet, night) and “Add all to LMU”
+
 ## 0.5.0-beta | 2026-12-07 | RWIN-PitWall-Setup-0.5.0-beta.exe | 10,7 MB
 - Prawdziwy instalator z kreatorem — bez instalowania Pythona || Proper setup wizard — no Python install needed
 - Automatyczne aktualizacje: PitWall sam pobiera i instaluje nowe wersje, gdy nie jedziesz || Automatic updates: PitWall downloads and installs new versions when you are not driving
