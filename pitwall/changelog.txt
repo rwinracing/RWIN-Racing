@@ -9,7 +9,14 @@
 // Zamiast nazwy pliku możesz wpisać pełny link (https://...).
 // Linie zaczynające się od // są pomijane. Część po || jest opcjonalna (wersja angielska).
 
-## 0.6.2-beta | 2026-12-09 | RWIN-PitWall-Setup-0.6.2-beta.exe | 15,7 MB
+## 0.6.3-beta | 2026-12-10 | RWIN-PitWall-Setup-0.6.3-beta.exe | 15,7 MB
+- Okrążenia z ostrzeżeniem za limity toru nie wchodzą do rekordów ani oceny tempa || Laps with a track limits warning no longer count for records or pace rating
+- Jeden rekord na tor i klasę — z najszybszym autem || One record per track and class — with the fastest car
+- Zarząd może unieważnić rekord (Zespół RWIN → Rekordy) || Staff can void a record (RWIN Team → Records)
+- Skład po wyścigu: termin i auto blokują się od startu, stinty po wyścigu; stare składy trafiają do archiwum || Line-up after the race: start time and car lock at the start, stints after the race; old line-ups go to an archive
+- Usunięty tryb demo || Demo mode removed
+
+## 0.6.2-beta | 2026-12-09
 - Nowe tory z LMU 1.5: Watkins Glen i Indianapolis w Setupach i w ocenie tempa || New LMU 1.5 tracks: Watkins Glen and Indianapolis in Setups and pace rating
 - Naprawione dodawanie setupów po zamknięciu formularza — bez restartu aplikacji || Fixed adding setups after closing the form — no app restart needed
 
