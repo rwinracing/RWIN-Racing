@@ -185,7 +185,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);border-bottom:
 .pu-avs{display:flex;gap:4px;align-items:center;flex-wrap:wrap;min-height:24px}.pu-row{display:flex;gap:6px;flex-wrap:wrap}
 .btn.small{padding:7px 11px;font-size:13px}.btn.outline.on{border-color:#34d399;color:#34d399}
 .pu-cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
-.pu-car{position:relative;display:grid;gap:6px;justify-items:start;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:#fff;cursor:pointer;text-align:left}
+.pu-car{position:relative;display:grid;gap:8px;justify-items:start;align-content:start;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:#fff;cursor:pointer;text-align:left}
 .pu-car.on{border-color:var(--purple);background:#1a1320}.pu-car i{position:absolute;top:10px;right:12px;font-style:normal;color:var(--purple)}.pu-car:disabled,.pu-step:disabled{opacity:.55;cursor:default}
 @media(max-width:760px){.pu{grid-template-columns:1fr}}
 </style><style>
@@ -1477,7 +1477,7 @@ function paintLineupEditor(focusSel){
  const list=S.filter(s=>d.showAll||fits(s)||d.drivers.includes(s.id)).sort((a,b)=>(fits(b)-fits(a))||String(a.paces?.[d.cls]||'9').localeCompare(String(b.paces?.[d.cls]||'9')));
  $('#lineupBody').innerHTML=`<div class="race-head"><small>RWIN Endurance Racing Team / ${d.id?t('Edycja lineupu','Edit line-up'):t('Nowy lineup','New line-up')}</small><h2 id="lineupTitle">${label(e.name)}</h2></div>
  <div class="race-content lu-form">
-  <label class="ib-field"><span>${t('Nazwa lineupu','Line-up name')}</span><input id="luName" maxlength="60" placeholder="${t('np. #91 RWIN Red','e.g. #91 RWIN Red')}" value="${escapeHTML(d.name)}"></label>
+  <label class="ib-field"><span>${t('Nazwa lineupu','Line-up name')}</span><input id="luName" maxlength="60" placeholder="${t('np. RWIN 01','e.g. RWIN 01')}" value="${escapeHTML(d.name)}"><small class="pw-pending">${t('Wpisz w nazwie RWIN 01–05 — kierowcy, którzy zaakceptują obecność, dostaną tę rangę na Discordzie (bot zdejmie ją w poniedziałek o 01:00 po evencie).','Put RWIN 01–05 in the name — drivers who confirm get that Discord role (the bot removes it on the Monday 01:00 after the event).')}</small></label>
   <div class="ib-field"><span>${t('Klasa','Class')}</span><div class="class-tiles">${eventClasses(e).map(c=>`<button class="class-tile" data-class="${c}" data-lu-class="${c}" aria-pressed="${d.cls===c}"><span>${CLASS_NAMES[c]}</span><i aria-hidden="true">✓</i></button>`).join('')}</div></div>
   <p class="pw-info">📲 ${t('Auto i godzinę startu wybierają kierowcy z lineupu po zaakceptowaniu obecności — w „Moich zapisach” na stronie albo w aplikacji <b>RWIN PitWall</b> (Zespół RWIN → Składy). Wybór pojawi się tu automatycznie, a bot napisze o nim na kanale lineupów.','After confirming attendance, the line-up drivers choose the car and start time — in “My entries” on the site or in the <b>RWIN PitWall</b> app (RWIN Team → Line-ups). The choice appears here automatically and the bot posts it in the line-ups channel.')}</p>
   <div class="ib-field"><span>${t('Kierowcy','Drivers')} (${d.drivers.length})</span>
@@ -1556,6 +1556,7 @@ function puNorm(p){
  if(p.v!==2)p={v:2,note:p.note||'',legacy:Array.isArray(p.stints)&&p.stints.length?p.stints:undefined};
  p.stints=Array.isArray(p.stints)?p.stints:[];
  p.votes=p.votes&&typeof p.votes==='object'?p.votes:{};
+ p.car_votes=p.car_votes&&typeof p.car_votes==='object'?p.car_votes:{};
  p.avail=p.avail&&typeof p.avail==='object'?p.avail:{};
  p.assign=p.assign&&typeof p.assign==='object'?p.assign:{};
  if(!p.live_key)p.live_key=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
@@ -1580,8 +1581,19 @@ async function puMutate(id,fn,okMsg){
      if(/PLAN_CONFLICT/.test(m)){await puLoad(id,true);continue}
      showToast(/LINEUP_LOCKED/.test(m)?t('Wyścig już wystartował — termin i auto są zablokowane.','The race has started — start time and car are locked.'):t('Nie udało się zapisać wyboru.','Could not save your choice.'));break}
  }
- st.saving=false;st.sure=null;if(ok&&okMsg)showToast(okMsg);
+ st.saving=false;if(ok&&okMsg)showToast(okMsg);
  myLineupsState='idle';await loadMyLineups();puRefresh();
+}
+// Termin i auto wybiera CAŁY skład jednogłośnie (tak jak w RWIN PitWall 0.6.4+): głosują wszyscy poza tymi, którzy odrzucili udział.
+const puVoters=st=>(st.d?.drivers||[]).filter(d=>d.response!=='declined');
+const puSessOpts=e=>(e?.sessions||[]).slice().sort((a,b)=>Date.parse(a)-Date.parse(b));
+const puVotesFor=(st,plan,key,val)=>Object.entries(plan[key]||{}).filter(([,v])=>Array.isArray(v)&&v.includes(val)).map(([k])=>(st.d.drivers||[]).find(x=>String(x.slot)===k)).filter(Boolean);
+function puUnanimous(st,plan,key,opts){const v=puVoters(st);if(!v.length)return null;return opts.find(o=>v.every(d=>((plan[key]||{})[String(d.slot)]||[]).includes(o)))||null}
+function puApplyVotes(st,p,e,cls){
+ const us=puUnanimous(st,p,'votes',puSessOpts(e));
+ if(us){p.session=us;p.session_by='cały skład'}else if(Object.keys(p.votes||{}).length){delete p.session;delete p.session_by}
+ const uc=puUnanimous(st,p,'car_votes',PU_CARS[cls]||[]);
+ if(uc){p.car=uc;p.car_by='cały skład'}else if(Object.keys(p.car_votes||{}).length){delete p.car;delete p.car_by}
 }
 const puSession=st=>st.plan?.session||st.d?.lineup?.session||null;
 const puCar=st=>st.plan?.car||st.d?.lineup?.car||'';
@@ -1600,19 +1612,26 @@ function pickHTML(l,meD,e){
  const sub={termin:puDate(puSession(st)),auto:puCar(st)||t('do wyboru','to choose')};
  const steps=[['termin',t('Termin','Start time')],['auto',t('Auto','Car')]];
  const by=k=>st.plan[k+'_by']?` <small class="pu-by">(${escapeHTML(st.plan[k+'_by'])})</small>`:'';
- const sessions=e.sessions||[], me=puMe(st), chosen=puSession(st);
+ const sessions=puSessOpts(e), me=puMe(st), chosen=puSession(st), voters=puVoters(st), nV=voters.length;
+ // jak w PitWall (luSync): gdy ktoś odrzucił udział albo dołączył, wynik głosowania mógł się zmienić — zapisz go
+ if(!locked&&!st.saving&&me?.response==='accepted'){const q=puNorm(JSON.parse(JSON.stringify(st.plan)));puApplyVotes(st,q,e,l.class);
+   if((q.session||null)!==(st.plan.session||null)||(q.car||null)!==(st.plan.car||null)){const key=q.session+'|'+q.car+'|'+st.version;
+     if(st.syncKey!==key){st.syncKey=key;setTimeout(()=>puMutate(l.id,x=>puApplyVotes(st,x,e,l.class),''),0)}}}
+ const canVote=me&&me.response==='accepted'&&!locked&&!st.saving;
+ const votedT=voters.filter(d=>((st.plan.votes||{})[String(d.slot)]||[]).length).length, votedC=voters.filter(d=>((st.plan.car_votes||{})[String(d.slot)]||[]).length).length;
  const termin=!sessions.length?`<p class="note">${t('Ten event nie ma terminów do wyboru','This event has no start times to choose from')}${chosen?` — start: <b>${puDate(chosen)}</b>`:''}.</p>`
-  :`<p class="pu-help">${t('Zaznacz terminy, które Ci pasują. Gdy cały skład się dogada, ktoś klika „Wybierz ten termin”.','Mark the start times that suit you. When the whole crew agrees, someone clicks “Choose this time”.')}</p>
+  :`<p class="pu-help">${t('Zaznacz wszystkie terminy, które Ci pasują. Termin wybiera się sam, gdy pasuje <b>całemu składowi</b>.','Mark every start time that suits you. The start time is chosen automatically once it suits <b>the whole crew</b>.')} <small class="pu-by">(${t('zagłosowało','voted')} ${votedT}/${nV})</small></p>
   <div class="pu-sessions">${sessions.map(s=>{
-    const votes=Object.entries(st.plan.votes).filter(([,v])=>Array.isArray(v)&&v.includes(s)).map(([k])=>(st.d.drivers||[]).find(x=>puKey(x)===k)).filter(Boolean);
-    const mine=me&&(st.plan.votes[puKey(me)]||[]).includes(s), all=votes.length===(st.d.drivers||[]).length;
+    const votes=puVotesFor(st,st.plan,'votes',s), mine=me&&((st.plan.votes||{})[String(me.slot)]||[]).includes(s), all=nV&&voters.every(d=>votes.includes(d));
     return `<div class="pu-sess${s===chosen?' on':''}"><div class="pu-sess-h"><b>${puDate(s)}</b>${s===chosen?`<span class="pu-tag on">${t('wybrany','chosen')}</span>`:''}</div>
-     <div class="pu-avs">${votes.map(d=>faceHTML(d)).join('')||`<small class="pu-by">${t('nikt jeszcze','nobody yet')}</small>`}${all?` <small class="pu-ok">${t('pasuje wszystkim','suits everyone')}</small>`:''}</div>
-     <div class="pu-row">${me?`<button class="btn outline small${mine?' on':''}" data-pu-vote="${escapeHTML(s)}" data-pu-id="${l.id}" ${locked||st.saving?'disabled':''}>${mine?'✓ '+t('Pasuje mi','Suits me'):t('Pasuje mi?','Suits me?')}</button>`:''}
-      ${s!==chosen?`<button class="btn small" data-pu-session="${escapeHTML(s)}" data-pu-id="${l.id}" ${locked||st.saving?'disabled':''}>${st.sure===s?t('Na pewno? Kliknij jeszcze raz','Sure? Click again'):t('Wybierz ten termin','Choose this time')}</button>`:''}</div></div>`}).join('')}</div>`;
+     <div class="pu-avs">${votes.map(d=>faceHTML(d)).join('')||`<small class="pu-by">${t('nikt jeszcze','nobody yet')}</small>`}<small class="pu-by"> ${votes.length}/${nV}</small>${all?` <small class="pu-ok">${t('pasuje wszystkim','suits everyone')}</small>`:''}</div>
+     ${me?`<div class="pu-row"><button class="btn outline small${mine?' on':''}" data-pu-vote="${escapeHTML(s)}" data-pu-id="${l.id}" ${canVote?'':'disabled'}>${mine?'✓ '+t('Pasuje mi','Suits me'):t('Pasuje mi?','Suits me?')}</button></div>`:''}</div>`}).join('')}</div>`;
  const cars=PU_CARS[l.class]||[], car=puCar(st);
- const auto=`<p class="pu-help">${t('Klasa','Class')} <b>${escapeHTML(CLASS_NAMES[l.class]||l.class)}</b> ${t('jest ustalona przez administrację i nie można jej zmienić. Wybierzcie auto:','is set by staff and cannot be changed. Choose your car:')}</p>
-  <div class="pu-cars">${cars.map(c=>`<button class="pu-car${c===car?' on':''}" data-class="${escapeHTML(l.class)}" data-pu-car="${escapeHTML(c)}" data-pu-id="${l.id}" ${locked||st.saving?'disabled':''}><span class="class-chip" data-class="${escapeHTML(l.class)}">${escapeHTML(CLASS_NAMES[l.class]||l.class)}</span><b>${escapeHTML(c)}</b>${c===car?'<i aria-hidden="true">✓</i>':''}</button>`).join('')}</div>`;
+ const auto=`<p class="pu-help">${t('Klasa','Class')} <b>${escapeHTML(CLASS_NAMES[l.class]||l.class)}</b> ${t('jest ustalona przez administrację. Zaznacz auta, którymi chcesz jechać — auto wybiera się samo, gdy chce go <b>cały skład</b>.','is set by staff. Mark the cars you want to drive — the car is chosen automatically once <b>the whole crew</b> wants it.')} <small class="pu-by">(${t('zagłosowało','voted')} ${votedC}/${nV})</small></p>
+  <div class="pu-cars">${cars.map(c=>{const votes=puVotesFor(st,st.plan,'car_votes',c), mine=me&&((st.plan.car_votes||{})[String(me.slot)]||[]).includes(c);
+   return `<div class="pu-car${c===car?' on':''}" data-class="${escapeHTML(l.class)}"><span class="class-chip" data-class="${escapeHTML(l.class)}">${escapeHTML(CLASS_NAMES[l.class]||l.class)}</span><b>${escapeHTML(c)}</b>${c===car?`<span class="pu-tag on">${t('jedziecie','you drive it')}</span>`:''}
+    <div class="pu-avs">${votes.map(d=>faceHTML(d)).join('')}${votes.length?`<small class="pu-by"> ${votes.length}/${nV}</small>`:''}</div>
+    ${me?`<button class="btn outline small${mine?' on':''}" data-pu-carvote="${escapeHTML(c)}" data-pu-id="${l.id}" ${canVote?'':'disabled'}>${mine?'✓ '+t('Chcę','I want it'):t('Chcę?','Want it?')}</button>`:''}</div>`}).join('')}</div>`;
  return `<div class="pu">
   <div class="pu-side"><h5>${t('Ustalone','Agreed')}</h5>
    <div class="pu-kv"><span>${t('Termin','Start')}</span><b>${puDate(puSession(st))}${by('session')}</b></div>
@@ -1631,15 +1650,13 @@ function pickHTML(l,meD,e){
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-pu-id]');if(!b)return;
  const id=b.dataset.puId, st=PU[id];if(!st?.d)return;
- const myName=accountUser?discordProfile(accountUser).name:'';
- if(b.dataset.puStep){st.step=b.dataset.puStep;st.sure=null;puRefresh();return}
- if(b.dataset.puVote){const me=puMe(st);if(!me)return;const s=b.dataset.puVote,k=puKey(me);
-   puMutate(id,p=>{const v=new Set(p.votes[k]||[]);v.has(s)?v.delete(s):v.add(s);p.votes[k]=[...v]},'');return}
- if(b.dataset.puSession){const s=b.dataset.puSession;
-   if(st.sure!==s){st.sure=s;puRefresh();return}
-   puMutate(id,p=>{p.session=s;p.session_by=myName},t('Termin ustalony ✓','Start time set ✓'));return}
- if(b.dataset.puCar){const c=b.dataset.puCar;if(c===puCar(st))return;
-   puMutate(id,p=>{p.car=c;p.car_by=myName},t('Auto wybrane ✓','Car chosen ✓'));return}
+ if(b.dataset.puStep){st.step=b.dataset.puStep;puRefresh();return}
+ const ev=EVENTS.find(x=>x.id===(myLineups||[]).find(g=>(g.lineups||[]).some(x=>x.id===id))?.event)||{};
+ const cls=st.d.lineup?.class;
+ if(b.dataset.puVote){const me=puMe(st);if(!me)return;const s=b.dataset.puVote,k=String(me.slot),before=puSession(st);
+   puMutate(id,p=>{const v=new Set(p.votes[k]||[]);v.has(s)?v.delete(s):v.add(s);p.votes[k]=[...v];puApplyVotes(st,p,ev,cls)},'').then(()=>{if(puSession(st)&&puSession(st)!==before)showToast(t('Cały skład za — termin ustalony 🏁','Whole crew agrees — start time set 🏁'))});return}
+ if(b.dataset.puCarvote){const me=puMe(st);if(!me)return;const c=b.dataset.puCarvote,k=String(me.slot),before=puCar(st);
+   puMutate(id,p=>{const v=new Set(p.car_votes[k]||[]);v.has(c)?v.delete(c):v.add(c);p.car_votes[k]=[...v];puApplyVotes(st,p,ev,cls)},'').then(()=>{if(puCar(st)&&puCar(st)!==before)showToast(t('Cały skład za — auto: ','Whole crew agrees — car: ')+puCar(st)+' 🏁')});return}
 });
 async function respondLineup(id,resp,btn){
  btn.disabled=true;
